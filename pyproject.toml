@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medfusion-rag"
+version = "0.2.0"
+description = "Fine-grained multimodal retrieval-augmented generation for medical text and images"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "phamdinhhai" }]
+keywords = ["medical-rag", "multimodal", "retrieval-augmented-generation", "medical-ai"]
+dependencies = [
+  "pydantic>=2.0",
+  "tqdm>=4.65",
+  "nltk>=3.8",
+  "Pillow>=10.0",
+  "rank-bm25>=0.2.2",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+ml = [
+  "torch>=2.0",
+  "sentence-transformers>=2.2",
+  "transformers>=4.30",
+  "open_clip_torch>=2.20",
+]
+vector = ["qdrant-client>=1.6", "faiss-cpu>=1.7"]
+llm = ["anthropic>=0.18", "openai>=1.0"]
+demo = ["streamlit>=1.28"]
+test = ["pytest>=7.0", "ruff>=0.6"]
+all = ["medfusion-rag[ml,vector,llm,demo,test]"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]

@@ -9,7 +9,7 @@ This project builds a local-first Medical Multimodal Fine-grained RAG Agent with
 - concept/CUI filtering for ROCO metadata,
 - bounded multimodal agent routing,
 - grounded answer synthesis with citation binding,
-- evaluation artifacts aligned with `PROJECT_GUIDE.md`.
+- evaluation artifacts aligned with [`docs/project-guide.md`](../docs/project-guide.md).
 
 The implementation targets the three core requirements from the project guide:
 
@@ -140,7 +140,7 @@ CLASSIFY modality=image intent=comparison
 -> ACTION text_search_multihop
 ```
 
-The bounded agent uses max 4 tool calls, matching the design in `PROJECT_GUIDE.md` §7.
+The bounded agent uses max 4 tool calls, matching the design in [`docs/project-guide.md`](../docs/project-guide.md) §7.
 
 ## 6. Citation Safety
 

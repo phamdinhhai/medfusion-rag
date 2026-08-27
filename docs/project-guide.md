@@ -814,7 +814,7 @@ KS_Project_2/
 ├── reports/                       # m1_summary.json, m2_baseline.json, eval_full_results.json, ablation_table.md
 ├── logs/
 ├── docs/
-│   ├── PROJECT_GUIDE.md           # file này
+│   ├── project-guide.md           # file này
 │   ├── BAO_CAO.docx               # báo cáo cuối kỳ
 │   └── SLIDE_BAO_VE.pptx
 └── README.md

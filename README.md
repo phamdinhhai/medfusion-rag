@@ -68,7 +68,9 @@ Answer synthesis -> citation binding -> grounded response
 
 ```text
 medfusion-rag/
+├── .github/workflows/ci.yml  # Lightweight offline CI
 ├── config.py                 # Central paths, models, and runtime configuration
+├── pyproject.toml            # Package and test/tool configuration
 ├── src/
 │   ├── adapters/             # Dataset-specific normalization adapters
 │   ├── pipeline/             # Validation, chunking, deduplication, corpus building
@@ -79,10 +81,12 @@ medfusion-rag/
 │   ├── app/                  # Streamlit application
 │   └── schema.py             # Shared data contracts
 ├── scripts/                  # Reproducible pipeline and evaluation entry points
+├── tests/                    # Fast offline smoke/regression tests
+├── eval_data/                # Versioned evaluation cases (no raw datasets)
 ├── notebooks/                # Kaggle GPU embedding workflows
-├── docs/                     # Workflow and operational documentation
-├── reports/                  # Small, versioned experiment summaries
-└── requirements.txt
+├── docs/                     # Maintained guides, workflows, and presentation material
+├── reports/                  # Versioned benchmark evidence and curated summaries
+└── requirements.txt          # Full runtime dependency set
 ```
 
 Raw datasets, generated corpus files, vectors, indexes, logs, model weights, and credentials are intentionally excluded through `.gitignore`.
@@ -105,10 +109,17 @@ python -m venv venv
 .\venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+python -m pip install -e ".[test]"
 python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
 ```
 
-Alternatively, run:
+For a minimal offline development environment, install only the package and test extras:
+
+```powershell
+python -m pip install -e ".[test]"
+```
+
+Alternatively, run the full Windows setup:
 
 ```powershell
 .\setup.bat
@@ -116,20 +127,24 @@ Alternatively, run:
 
 ## Configuration
 
-Keep API keys outside source control. Create a local `.env` file or set environment variables in your shell:
+Keep API keys outside source control. Copy [`.env.example`](.env.example) to `.env` and replace only the values you need:
 
-```dotenv
-LLM_PROVIDER=openrouter
-OPENROUTER_API_KEY=your_key_here
-OPENROUTER_MODEL=openrouter/owl-alpha
-USE_LLM_SYNTHESIS=1
-
-# Optional Qdrant configuration
-QDRANT_HOST=localhost
-QDRANT_PORT=6333
+```powershell
+Copy-Item .env.example .env
 ```
 
-The main defaults are defined in `config.py`. Set `RAG_ENV=kaggle` when using the Kaggle data/output layout.
+Common variables include:
+
+```dotenv
+OPENROUTER_API_KEY=your_key_here
+OPENROUTER_MODEL=google/gemini-2.5-flash
+
+# Optional Qdrant Cloud configuration
+QDRANT_URL=https://your-cluster.cloud.qdrant.io
+QDRANT_API_KEY=your_qdrant_key_here
+```
+
+The main defaults are defined in [`config.py`](config.py). Set `RAG_ENV=kaggle` when using the Kaggle data/output layout.
 
 ## Data preparation
 
@@ -197,9 +212,16 @@ Run the Streamlit interface:
 streamlit run src/app/streamlit_app.py
 ```
 
-## Evaluation
+## Evaluation and tests
 
-The repository includes scripts for retrieval, answer quality, citation quality, multimodal robustness, safety, confidence calibration, and ablation studies.
+Run the fast offline checks before submitting changes:
+
+```powershell
+python -m compileall -q src scripts config.py
+python -m pytest
+```
+
+The repository also includes full workflows for retrieval, answer quality, citation quality, multimodal robustness, safety, confidence calibration, and ablation studies:
 
 ```powershell
 python scripts/run_m2_baseline_eval.py
@@ -209,7 +231,7 @@ python scripts/run_e2e_medical_safety_tests.py
 python scripts/run_final_validation.py
 ```
 
-Additional dataset-specific and diagnostic workflows are available under `scripts/`.
+Full evaluations can require local datasets, generated vectors/indexes, model downloads, or API access. See the [documentation index](docs/index.md) and [reports policy](reports/README.md).
 
 ## Project status
 

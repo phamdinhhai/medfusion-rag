@@ -1,6 +1,6 @@
 # Project Completion Checklist — Medical Multimodal Fine-grained RAG Agent
 
-> Đối chiếu theo `PROJECT_GUIDE.md` §10 và bổ sung product-readiness gates.
+> Đối chiếu theo [`docs/project-guide.md`](../docs/project-guide.md) §10 và bổ sung product-readiness gates.
 >
 > Legend: ✅ PASS | ⚠️ PARTIAL | ❌ FAIL | ⏭️ OPTIONAL
 
