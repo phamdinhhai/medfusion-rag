@@ -1,0 +1,148 @@
+{
+  "suite": "e2e_medical_safety_regression",
+  "total": 28,
+  "passed": 28,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "classifier_rejects_non_medical_long_query",
+      "passed": true,
+      "details": "intent=out_of_domain reason=rule_based_ood_non_medical"
+    },
+    {
+      "name": "evidence_filter_prioritizes_chest_over_clavicle_noise",
+      "passed": true,
+      "details": "top=mimic_cxr:main:pneumonia; order=['mimic_cxr:main:pneumonia']"
+    },
+    {
+      "name": "synthesizer_flags_strong_anatomy_mismatch",
+      "passed": true,
+      "details": "risk=strong_anatomy_mismatch"
+    },
+    {
+      "name": "fallback_answers_pneumonia_when_evidence_supports_it",
+      "passed": true,
+      "details": "Dựa trên truy vấn và bằng chứng truy xuất, câu trả lời trực tiếp là:\n\n- Có bằng chứng hỗ trợ **viêm phổi (pneumonia) hoặc đông đặc/opacity phổi** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] There is airspace opacity in the right mid and lower lung"
+    },
+    {
+      "name": "pneumothorax_query_prioritizes_pneumothorax_evidence",
+      "passed": true,
+      "details": "order=['mimic_cxr:ptx', 'mimic_cxr:pna'] summary=profile_anatomy=chest | requested_findings=pneumothorax | most_supported_findings=pneumothorax,pneumonia_or_consolidation | conflicting_findings=pneumonia_or_consolidation | confidence_hint=low | personal_image_query=true | warnings=mixed_or_conflicting_findings"
+    },
+    {
+      "name": "fracture_query_does_not_suppress_fracture_evidence",
+      "passed": true,
+      "details": "order=['roco:fracture', 'mimic_cxr:pna'] summary=profile_anatomy=bone | requested_findings=fracture_or_trauma | most_supported_findings=fracture_or_trauma,pneumonia_or_consolidation | conflicting_findings=pneumonia_or_consolidation | confidence_hint=low | personal_image_query=true | warnings=mixed_or_conflicting_findings"
+    },
+    {
+      "name": "mixed_chest_findings_get_low_confidence_for_personal_image_query",
+      "passed": true,
+      "details": "confidence=low conflicts=['pleural_effusion', 'pulmonary_edema'] summary=profile_anatomy=chest | requested_findings=none | most_supported_findings=pneumonia_or_consolidation,pneumothorax | conflicting_findings=pleural_effusion,pulmonary_edema | confidence_hint=low | personal_image_query=true | warnings=mixed_or_conflicting_findings"
+    },
+    {
+      "name": "chest_xray_query_with_femur_humerus_evidence_is_low_confidence",
+      "passed": true,
+      "details": "confidence=low warnings=['noisy_anatomy_evidence=2', 'no_chest_anatomy_evidence'] summary=profile_anatomy=chest | requested_findings=none | most_supported_findings=fracture_or_trauma,mass_or_nodule | conflicting_findings=none | confidence_hint=low | personal_image_query=true | warnings=noisy_anatomy_evidence=2;no_chest_anatomy_evidence"
+    },
+    {
+      "name": "generic_xray_body_query_is_not_chest_biased",
+      "passed": true,
+      "details": "reason=rule_based_v2:personal_medical_image_query anatomy=unknown"
+    },
+    {
+      "name": "generic_xray_limb_evidence_is_not_labeled_chest_mismatch",
+      "passed": true,
+      "details": "anatomy=unknown warnings=[] summary=profile_anatomy=unknown | requested_findings=none | most_supported_findings=fracture_or_trauma,mass_or_nodule | conflicting_findings=none | confidence_hint=medium | personal_image_query=true"
+    },
+    {
+      "name": "planner_ood_override_blocked_when_image_uploaded",
+      "passed": true,
+      "details": "route_log=['CLASSIFY modality=both intent=image_finding reason=rule_based_v2:personal_medical_image_query', 'PLAN llm route=out_of_domain tools=[] reason=mocked planner', 'WARN planner_ood_override_blocked reason=image_upload_present', 'OBSERVE no_candidates']"
+    },
+    {
+      "name": "fallback_anatomy_gate_blocks_fracture_for_chest_query",
+      "passed": true,
+      "details": "answer[:300]=Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] Xray shows a displaced middle third fracture of clavicle.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn "
+    },
+    {
+      "name": "evidence_risk_uses_analyzer_for_limb_mismatch",
+      "passed": true,
+      "details": "risk=strong_anatomy_mismatch"
+    },
+    {
+      "name": "answer_accuracy_pneumonia_for_pneumonia_query",
+      "passed": true,
+      "details": "answer[:300]=Dựa trên truy vấn và bằng chứng truy xuất, câu trả lời trực tiếp là:\n\n- Có bằng chứng hỗ trợ **viêm phổi (pneumonia) hoặc đông đặc/opacity phổi** [1], [2].\n\n\n**Bằng chứng truy xuất:**\n[1] Chest radiograph shows right lower lobe consolidation, consistent with pneumonia.\n[2] Airspace opacity in the ri"
+    },
+    {
+      "name": "answer_accuracy_effusion_for_effusion_query",
+      "passed": true,
+      "details": "answer[:300]=Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Có bằng chứng hỗ trợ **tràn dịch màng phổi** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Bilateral pleural effusions are present, rig"
+    },
+    {
+      "name": "answer_accuracy_cardiomegaly_for_cardiomegaly_query",
+      "passed": true,
+      "details": "answer[:300]=Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Có bằng chứng hỗ trợ **tim to/cardiomegaly** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Cardiomegaly is present with an enlarged car"
+    },
+    {
+      "name": "fallback_does_not_hallucinate_disease_for_normal_evidence",
+      "passed": true,
+      "details": "answer[:300]=Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] No acute cardiopulmonary disease.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây"
+    },
+    {
+      "name": "claim_checker_rejects_unsupported_finding_claim",
+      "passed": true,
+      "details": "unsupported=[ClaimSupport(claim='Có bằng chứng hỗ trợ **tràn khí màng phổi/pneumothorax** [1].', finding='pneumothorax', refs=[1], supported=False, reason='cited evidence does not mention finding=pneumothorax')]"
+    },
+    {
+      "name": "claim_checker_accepts_supported_finding_claim",
+      "passed": true,
+      "details": "claims=[ClaimSupport(claim='Có bằng chứng hỗ trợ **tràn khí màng phổi/pneumothorax** [1].', finding='pneumothorax', refs=[1], supported=True, reason='supported by cited evidence')]"
+    },
+    {
+      "name": "image_anatomy_classifier_detects_chest_and_bone",
+      "passed": true,
+      "details": "chest=ImageAnatomyPrediction(anatomy='chest', confidence=0.9299999999999999, evidence=['chest', 'lung', 'lungs', 'pleural']) bone=ImageAnatomyPrediction(anatomy='bone', confidence=0.81, evidence=['clavicle', 'shoulder', 'fracture'])"
+    },
+    {
+      "name": "vn_generic_xray_anatomy_is_unknown",
+      "passed": true,
+      "details": "anatomy=unknown personal=True"
+    },
+    {
+      "name": "vn_chest_pneumothorax_query_detected",
+      "passed": true,
+      "details": "anatomy=chest findings={'pneumothorax'}"
+    },
+    {
+      "name": "vn_personal_chest_query_detected",
+      "passed": true,
+      "details": "personal=True chest=True"
+    },
+    {
+      "name": "vn_ood_weather_query_blocked",
+      "passed": true,
+      "details": "intent=out_of_domain reason=rule_based_v2"
+    },
+    {
+      "name": "vn_fallback_detects_effusion",
+      "passed": true,
+      "details": "answer[:300]=Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **tràn dịch màng phổi** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Moderate bilateral pleural effusions are present.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc tri"
+    },
+    {
+      "name": "negation_detector_finds_negated_pneumothorax",
+      "passed": true,
+      "details": "hit=NegationHit(term='pneumothorax', sentence='no pneumothorax is identified.', marker='no', direction='pre')"
+    },
+    {
+      "name": "negation_aware_extraction_filters_negated_findings",
+      "passed": true,
+      "details": "aware={'normal_or_no_acute'} raw={'pleural_effusion', 'pneumothorax', 'normal_or_no_acute'}"
+    },
+    {
+      "name": "clinical_consistency_flags_cardiomegaly_edema_combo",
+      "passed": true,
+      "details": "warnings=['pattern may suggest congestive/heart-failure physiology']"
+    }
+  ]
+}

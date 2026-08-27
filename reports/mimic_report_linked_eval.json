@@ -1,0 +1,688 @@
+{
+  "suite": "mimic_report_linked_eval",
+  "eval_path": "D:\\Documents\\Project\\KS_Project_2\\eval_data\\eval_cases_with_pathvqa.json",
+  "case_count": 25,
+  "metadata_capability": {
+    "has_linked_text_id": false,
+    "has_sections": true,
+    "study_level_available": false,
+    "note": "MIMIC image metadata contains report findings/impression sections but no stable linked_text_id/study ID in the indexed manifest."
+  },
+  "claim_boundary": {
+    "metric_type": "report-similarity/finding-overlap proxy for MIMIC-CXR",
+    "not_claimed": [
+      "exact study-level retrieval",
+      "clinical report linkage validation",
+      "lesion-level localization"
+    ]
+  },
+  "exact_image_id": {
+    "count": 25,
+    "recall@5": 0.04,
+    "precision@5": 0.008,
+    "mrr": 0.008
+  },
+  "report_similarity_hit@5_threshold": 0.18,
+  "report_similarity_hit@5": 0.8,
+  "finding_overlap_hit@5": 1.0,
+  "per_case": [
+    {
+      "case_index": 0,
+      "query": "Cardiomediastinal contours are unchanged. Bilateral paramediastinal changes are again seen. Bilateral low lung volumes. Improved appearance of right lung base with loss opacification. Otherwise no significant interval ch",
+      "gold_image_id": "mimic_cxr:main:main-612",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-14991",
+        "mimic_cxr:main:main-3635",
+        "mimic_cxr:main:main-16396",
+        "mimic_cxr:main:main-4426",
+        "mimic_cxr:main:main-6919"
+      ],
+      "top1": "mimic_cxr:main:main-14991",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "low_lung_volume",
+        "pleural_effusion",
+        "pneumothorax"
+      ],
+      "max_report_jaccard@5": 0.18,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 1,
+      "query": "There is a large right effusion layering posteriorly with obscuration of the right hemidiaphragm. It is difficult to assess for an underlying infiltrate given the amount of effusion. There is mild pulmonary vascular redi",
+      "gold_image_id": "mimic_cxr:main:main-1836",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-7167",
+        "mimic_cxr:main:main-96",
+        "mimic_cxr:main:main-1835",
+        "mimic_cxr:main:main-23241",
+        "mimic_cxr:main:main-1836"
+      ],
+      "top1": "mimic_cxr:main:main-7167",
+      "hit@5": true,
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr": 0.2,
+      "gold_findings": [
+        "edema",
+        "pleural_effusion"
+      ],
+      "max_report_jaccard@5": 1.0,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 2,
+      "query": "A single portable semi-erect chest radiograph was obtained. Low lung volumes accentuate the pulmonary vasculature. Moderate cardiomegaly is unchanged. The costophrenic angles are blunted. There is no focal consolidation ",
+      "gold_image_id": "mimic_cxr:main:main-3060",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-25750",
+        "mimic_cxr:main:main-22383",
+        "mimic_cxr:main:main-18251",
+        "mimic_cxr:main:main-18546",
+        "mimic_cxr:main:main-8197"
+      ],
+      "top1": "mimic_cxr:main:main-25750",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "cardiomegaly",
+        "consolidation",
+        "low_lung_volume",
+        "pleural_effusion",
+        "pneumothorax"
+      ],
+      "max_report_jaccard@5": 0.23333333333333334,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 3,
+      "query": "Cardiac size is normal. The lungs are clear. There is no pneumothorax or pleural effusion.",
+      "gold_image_id": "mimic_cxr:main:main-4284",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-13895",
+        "mimic_cxr:main:main-27259",
+        "mimic_cxr:main:main-26588",
+        "mimic_cxr:main:main-14145",
+        "mimic_cxr:main:main-33"
+      ],
+      "top1": "mimic_cxr:main:main-13895",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "cardiomegaly",
+        "pleural_effusion",
+        "pneumothorax"
+      ],
+      "max_report_jaccard@5": 0.2857142857142857,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 4,
+      "query": "Endotracheal tube is seen terminating in the left upper quadrant, in the expected location of the stomach. There are low lung volumes and bibasilar atelectasis. The no large pleural effusion or evidence of pneumothorax i",
+      "gold_image_id": "mimic_cxr:main:main-5508",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-12156",
+        "mimic_cxr:main:main-2675",
+        "mimic_cxr:main:main-1083",
+        "mimic_cxr:main:main-1141",
+        "mimic_cxr:main:main-4560"
+      ],
+      "top1": "mimic_cxr:main:main-12156",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "atelectasis",
+        "cardiomegaly",
+        "low_lung_volume",
+        "pleural_effusion",
+        "pneumothorax",
+        "tube_line"
+      ],
+      "max_report_jaccard@5": 0.21311475409836064,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 5,
+      "query": "Again seen is the NG tube extending below the diaphragm with the tip off the view of the film. The three right-sided chest tubesare unchanged. Right middle lobe is still collapsed following the right upper lobectomy. Sma",
+      "gold_image_id": "mimic_cxr:main:main-6732",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-5787",
+        "mimic_cxr:main:main-13619",
+        "mimic_cxr:main:main-23427",
+        "mimic_cxr:main:main-11584",
+        "mimic_cxr:main:main-5953"
+      ],
+      "top1": "mimic_cxr:main:main-5787",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "edema",
+        "low_lung_volume",
+        "nodule_mass",
+        "pneumothorax",
+        "tube_line"
+      ],
+      "max_report_jaccard@5": 0.1485148514851485,
+      "report_similarity_hit@5": false,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 6,
+      "query": "Interval insertion of a right internal jugular catheter with the tip in the low SVC. Right-sided Pleurx catheter is in the chest wall with surrounding subcutaneous emphysema. There is a new small pneumothorax on the righ",
+      "gold_image_id": "mimic_cxr:main:main-7956",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-5950",
+        "mimic_cxr:main:main-6921",
+        "mimic_cxr:main:main-30092",
+        "mimic_cxr:main:main-28485",
+        "mimic_cxr:main:main-21253"
+      ],
+      "top1": "mimic_cxr:main:main-5950",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "low_lung_volume",
+        "nodule_mass",
+        "pneumothorax",
+        "tube_line"
+      ],
+      "max_report_jaccard@5": 0.2033898305084746,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 7,
+      "query": "The heart size is normal. The hilar mediastinal contours are normal. The lungs are clear without evidence of focal consolidations concerning for pneumonia. Right-sided IJ terminates in the mid SVC. There is no pleural ef",
+      "gold_image_id": "mimic_cxr:main:main-9180",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-29243",
+        "mimic_cxr:main:main-18940",
+        "mimic_cxr:main:main-16440",
+        "mimic_cxr:main:main-8178",
+        "mimic_cxr:main:main-26650"
+      ],
+      "top1": "mimic_cxr:main:main-29243",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "cardiomegaly",
+        "consolidation",
+        "pleural_effusion",
+        "pneumothorax"
+      ],
+      "max_report_jaccard@5": 0.21568627450980393,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 8,
+      "query": "Lungs are clear. Cardiac silhouette is normal. Tortuous thoracic aorta. Slight blunting at the left costophrenic angle, pleural thickening vs minimal pleural fluid. This preliminary report was reviewed with Dr. , radiolo",
+      "gold_image_id": "mimic_cxr:main:main-10404",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-7767",
+        "mimic_cxr:main:main-25700",
+        "mimic_cxr:main:main-12002",
+        "mimic_cxr:main:main-22097",
+        "mimic_cxr:main:main-25353"
+      ],
+      "top1": "mimic_cxr:main:main-7767",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "cardiomegaly",
+        "pleural_effusion"
+      ],
+      "max_report_jaccard@5": 0.1694915254237288,
+      "report_similarity_hit@5": false,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 9,
+      "query": "Total opacification of the right hemithorax is compatible with prior pneumonectomy. Visualized left lung demonstrates no focal consolidation, pleural effusion or pneumothorax. The cardiac and mediastinal contours appear ",
+      "gold_image_id": "mimic_cxr:main:main-11628",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-23161",
+        "mimic_cxr:main:main-19610",
+        "mimic_cxr:main:main-17435",
+        "mimic_cxr:main:main-5500",
+        "mimic_cxr:main:main-17614"
+      ],
+      "top1": "mimic_cxr:main:main-23161",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "cardiomegaly",
+        "consolidation",
+        "pleural_effusion",
+        "pneumothorax"
+      ],
+      "max_report_jaccard@5": 0.17391304347826086,
+      "report_similarity_hit@5": false,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 10,
+      "query": "Unchanged scarring in the left upper lung. No focal consolidation, pleural effusion or pneumothorax identified. There is however mild vascular congestion without frank pulmonary edema. The size the cardiomediastinal silh",
+      "gold_image_id": "mimic_cxr:main:main-12852",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-15094",
+        "mimic_cxr:main:main-3065",
+        "mimic_cxr:main:main-17262",
+        "mimic_cxr:main:main-18141",
+        "mimic_cxr:main:main-12872"
+      ],
+      "top1": "mimic_cxr:main:main-15094",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "consolidation",
+        "edema",
+        "pleural_effusion",
+        "pneumothorax"
+      ],
+      "max_report_jaccard@5": 0.26666666666666666,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 11,
+      "query": "Portable upright view of the chest provided. There has been interval placement of a left chest tube with tip in the left apex and reexpansion of the left lung with trace residual left apical pneumothorax. There is no foc",
+      "gold_image_id": "mimic_cxr:main:main-14076",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-5304",
+        "mimic_cxr:main:main-11890",
+        "mimic_cxr:main:main-2348",
+        "mimic_cxr:main:main-21319",
+        "mimic_cxr:main:main-8861"
+      ],
+      "top1": "mimic_cxr:main:main-5304",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "atelectasis",
+        "consolidation",
+        "pleural_effusion",
+        "pneumothorax",
+        "tube_line"
+      ],
+      "max_report_jaccard@5": 0.25757575757575757,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 12,
+      "query": "No focal consolidation, pleural effusion or pneumothorax identified. In the size of the cardiac silhouette is mildly enlarged and there is tortuosity of the thoracic aorta.",
+      "gold_image_id": "mimic_cxr:main:main-15300",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-13895",
+        "mimic_cxr:main:main-10749",
+        "mimic_cxr:main:main-22631",
+        "mimic_cxr:main:main-25821",
+        "mimic_cxr:main:main-22725"
+      ],
+      "top1": "mimic_cxr:main:main-13895",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "cardiomegaly",
+        "consolidation",
+        "pleural_effusion",
+        "pneumothorax"
+      ],
+      "max_report_jaccard@5": 0.35714285714285715,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 13,
+      "query": "Enteric tube seen with tip likely past the GE junction but with side-port in the distal esophagus. Bilateral parenchymal opacities may have slightly progressed since prior.",
+      "gold_image_id": "mimic_cxr:main:main-16524",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-17857",
+        "mimic_cxr:main:main-2879",
+        "mimic_cxr:main:main-25662",
+        "mimic_cxr:main:main-19289",
+        "mimic_cxr:main:main-500"
+      ],
+      "top1": "mimic_cxr:main:main-17857",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "consolidation",
+        "tube_line"
+      ],
+      "max_report_jaccard@5": 0.14035087719298245,
+      "report_similarity_hit@5": false,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 14,
+      "query": "An enteric tube is partially visualized. There is mild pulmonary edema. Retrocardiac opacity is unchanged and may represent a combination of atelectasis and effusion, although developing consolidation cannot be excluded.",
+      "gold_image_id": "mimic_cxr:main:main-17748",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-594",
+        "mimic_cxr:main:main-17319",
+        "mimic_cxr:main:main-9045",
+        "mimic_cxr:main:main-6764",
+        "mimic_cxr:main:main-24235"
+      ],
+      "top1": "mimic_cxr:main:main-594",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "atelectasis",
+        "consolidation",
+        "edema",
+        "pleural_effusion",
+        "pneumothorax",
+        "tube_line"
+      ],
+      "max_report_jaccard@5": 0.29310344827586204,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 15,
+      "query": "Since , mild interval improvement in widespread bilateral opacities are seen, possibly due to improvement of pulmonary edema following diuresis. The underlying lung fibrosis is unchanged. Small left apical pneumothorax a",
+      "gold_image_id": "mimic_cxr:main:main-18972",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-16047",
+        "mimic_cxr:main:main-10622",
+        "mimic_cxr:main:main-2302",
+        "mimic_cxr:main:main-16887",
+        "mimic_cxr:main:main-11851"
+      ],
+      "top1": "mimic_cxr:main:main-16047",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "cardiomegaly",
+        "consolidation",
+        "edema",
+        "pneumothorax",
+        "tube_line"
+      ],
+      "max_report_jaccard@5": 0.2857142857142857,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 16,
+      "query": "There is continued evidence of interstitial edema. Bilateral pleural effusions persist. The heart remains enlarged. Mediastinal structures are stable. An ICD remains in place. A right internal jugular catheter has been w",
+      "gold_image_id": "mimic_cxr:main:main-20196",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-16200",
+        "mimic_cxr:main:main-10943",
+        "mimic_cxr:main:main-13161",
+        "mimic_cxr:main:main-3619",
+        "mimic_cxr:main:main-17319"
+      ],
+      "top1": "mimic_cxr:main:main-16200",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "cardiomegaly",
+        "edema",
+        "pleural_effusion",
+        "tube_line"
+      ],
+      "max_report_jaccard@5": 0.3235294117647059,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 17,
+      "query": "The pigtail catheter has been repositioned. There is decreased size of the right-sided pneumothorax. A large amount of subcutaneous emphysema is noted within the right chest wall. The rounded mass abutting the right uppe",
+      "gold_image_id": "mimic_cxr:main:main-21420",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-21253",
+        "mimic_cxr:main:main-30549",
+        "mimic_cxr:main:main-4762",
+        "mimic_cxr:main:main-15297",
+        "mimic_cxr:main:main-18443"
+      ],
+      "top1": "mimic_cxr:main:main-21253",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "consolidation",
+        "nodule_mass",
+        "pleural_effusion",
+        "pneumothorax",
+        "tube_line"
+      ],
+      "max_report_jaccard@5": 0.21212121212121213,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 18,
+      "query": "A right-sided IJ terminates in the mid SVC. An enteric tube courses below the diaphragm with the tip likely in the body of the stomach. There is mild cardiomegaly. The aorta is tortuous, otherwise the hilar and mediastin",
+      "gold_image_id": "mimic_cxr:main:main-22644",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-21492",
+        "mimic_cxr:main:main-30598",
+        "mimic_cxr:main:main-9222",
+        "mimic_cxr:main:main-7893",
+        "mimic_cxr:main:main-7281"
+      ],
+      "top1": "mimic_cxr:main:main-21492",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "atelectasis",
+        "cardiomegaly",
+        "consolidation",
+        "pleural_effusion",
+        "pneumothorax",
+        "tube_line"
+      ],
+      "max_report_jaccard@5": 0.12871287128712872,
+      "report_similarity_hit@5": false,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 19,
+      "query": "There has been interval removal of the left internal jugular catheter. Right pleural effusion has decreased. Moderate left vascular congestion, edema, and atelectasis appear unchanged. Small left pleural effusion persist",
+      "gold_image_id": "mimic_cxr:main:main-23868",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-18095",
+        "mimic_cxr:main:main-2997",
+        "mimic_cxr:main:main-19450",
+        "mimic_cxr:main:main-23719",
+        "mimic_cxr:main:main-105"
+      ],
+      "top1": "mimic_cxr:main:main-18095",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "atelectasis",
+        "cardiomegaly",
+        "edema",
+        "pleural_effusion",
+        "pneumothorax",
+        "tube_line"
+      ],
+      "max_report_jaccard@5": 0.24,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 20,
+      "query": "A left PICC terminates at the mid SVC. There is no pneumothorax, focal consolidation, or pleural effusion. The heart size is normal. The hilar and mediastinal contours remain within normal limits.",
+      "gold_image_id": "mimic_cxr:main:main-25092",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-22049",
+        "mimic_cxr:main:main-3982",
+        "mimic_cxr:main:main-10749",
+        "mimic_cxr:main:main-10818",
+        "mimic_cxr:main:main-9839"
+      ],
+      "top1": "mimic_cxr:main:main-22049",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "cardiomegaly",
+        "consolidation",
+        "pleural_effusion",
+        "pneumothorax",
+        "tube_line"
+      ],
+      "max_report_jaccard@5": 0.21568627450980393,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 21,
+      "query": "There is no significant interval change to the appearance of the chest with moderate cardiomegaly and areas of bibasilar atelectasis. There is also pulmonary vascular congestion with a possible small left pleural effusio",
+      "gold_image_id": "mimic_cxr:main:main-26316",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-30310",
+        "mimic_cxr:main:main-10977",
+        "mimic_cxr:main:main-20514",
+        "mimic_cxr:main:main-5760",
+        "mimic_cxr:main:main-12797"
+      ],
+      "top1": "mimic_cxr:main:main-30310",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "atelectasis",
+        "cardiomegaly",
+        "edema",
+        "pleural_effusion",
+        "pneumothorax"
+      ],
+      "max_report_jaccard@5": 0.3076923076923077,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 22,
+      "query": "Median sternotomy wires, LVAD device, and left chest wall pacemaker are again seen in unchanged position. There is stable, severe cardiomegaly. New, bilateral, ill-defined, perihilar infiltrates are consistent with mild-",
+      "gold_image_id": "mimic_cxr:main:main-27540",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-20994",
+        "mimic_cxr:main:main-11180",
+        "mimic_cxr:main:main-1601",
+        "mimic_cxr:main:main-10118",
+        "mimic_cxr:main:main-28144"
+      ],
+      "top1": "mimic_cxr:main:main-20994",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "cardiomegaly",
+        "consolidation",
+        "edema",
+        "pleural_effusion",
+        "pneumothorax"
+      ],
+      "max_report_jaccard@5": 0.27692307692307694,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 23,
+      "query": "Enteric tube seen appropriate positioned in the gastric body. Low lung volumes are noted. Bibasilar opacities are likely atelectasis. The cardiomediastinal silhouette is within normal limits.",
+      "gold_image_id": "mimic_cxr:main:main-28764",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-27647",
+        "mimic_cxr:main:main-25510",
+        "mimic_cxr:main:main-1141",
+        "mimic_cxr:main:main-25004",
+        "mimic_cxr:main:main-18746"
+      ],
+      "top1": "mimic_cxr:main:main-27647",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "atelectasis",
+        "consolidation",
+        "low_lung_volume",
+        "tube_line"
+      ],
+      "max_report_jaccard@5": 0.2,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    },
+    {
+      "case_index": 24,
+      "query": "Single AP upright portable view of the chest was obtained. The patient is status post median sternotomy. Several sternal wires are fractured including the superior to inferior rows as well as the second inferior more wir",
+      "gold_image_id": "mimic_cxr:main:main-29988",
+      "retrieved_ids": [
+        "mimic_cxr:main:main-8646",
+        "mimic_cxr:main:main-1125",
+        "mimic_cxr:main:main-20502",
+        "mimic_cxr:main:main-3680",
+        "mimic_cxr:main:main-1752"
+      ],
+      "top1": "mimic_cxr:main:main-8646",
+      "hit@5": false,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr": 0.0,
+      "gold_findings": [
+        "cardiomegaly",
+        "consolidation",
+        "pleural_effusion",
+        "pneumothorax"
+      ],
+      "max_report_jaccard@5": 0.21052631578947367,
+      "report_similarity_hit@5": true,
+      "finding_overlap_hit@5": true
+    }
+  ]
+}

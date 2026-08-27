@@ -1,0 +1,53 @@
+{
+  "suite": "code_upgrade_regression",
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "vietnamese_pneumothorax_synonym_detected",
+      "passed": true,
+      "details": "anatomy=chest findings=['pneumothorax']"
+    },
+    {
+      "name": "negated_requested_finding_is_not_boosted",
+      "passed": true,
+      "details": "ordered=['mimic_cxr:main:main-positive', 'mimic_cxr:main:main-negated'] warnings=['negated_requested_finding_evidence=pneumothorax', 'mixed_or_conflicting_findings'] summary=profile_anatomy=chest | requested_findings=pneumothorax | most_supported_findings=pneumothorax,normal_or_no_acute | conflicting_findings=normal_or_no_acute | confidence_hint=low | personal_image_query=true | warnings=negated_requested_finding_evidence=pneumothorax;mixed_or_conflicting_findings"
+    },
+    {
+      "name": "image_retriever_extracts_vietnamese_terms",
+      "passed": true,
+      "details": "terms=['dịch màng phổi', 'ngực', 'phổi', 'tim to', 'tràn dịch màng phổi', 'x quang', 'x-quang']"
+    },
+    {
+      "name": "generic_xray_anatomy_remains_unknown",
+      "passed": true,
+      "details": "anatomy=unknown personal=True"
+    },
+    {
+      "name": "image_query_uses_report_linked_fallback",
+      "passed": true,
+      "details": "TRANSLATE vi->en method=vi_medical_dictionary: images phổi này with pleural effusion no?\nCLASSIFY modality=both intent=image_finding reason=rule_based_v2:personal_medical_image_query:chest_xray_context\nACTION image_search\nOBSERVE image_candidates=1 latency_ms=1.0\nREPORT_LINKED_FALLBACK reason=anatomy=chest requested_findings=pleural_effusion\nOBSERVE linked_text_candidates=1\nACTION text_search_multihop\nOBSERVE text_multihop_candidates=1 latency_ms=1.0\nACTION evidence_quality_filter kept=3/3 profile_anatomy=chest | requested_findings=pleural_effusion | most_supported_findings=pleural_effusion | conflicting_findings=none | confidence_hint=medium | personal_image_query=true"
+    },
+    {
+      "name": "vqa_question_prefix_similarity_detected",
+      "passed": true,
+      "details": "sim=1.0000 mismatch=0.0000"
+    },
+    {
+      "name": "vqa_question_match_boosts_candidate",
+      "passed": true,
+      "details": "ordered=['pathvqa:validation:pathvqa-validation-1', 'pathvqa:validation:pathvqa-validation-2'] scores=[0.596, 0.45]"
+    },
+    {
+      "name": "explicit_source_hint_inference",
+      "passed": true,
+      "details": "observed={'VQA-RAD ventricles question': 'vqa_rad', 'histopathology microscopy image': 'pathvqa', 'portable chest radiograph report': 'mimic_cxr', 'ROCO caption retrieval': 'roco'}"
+    },
+    {
+      "name": "generic_image_query_not_forced_to_dataset",
+      "passed": true,
+      "details": "observed={'what is shown in this image?': None, 'Ảnh X-quang này có vấn đề gì?': None, 'is there any abnormality?': None}"
+    }
+  ]
+}

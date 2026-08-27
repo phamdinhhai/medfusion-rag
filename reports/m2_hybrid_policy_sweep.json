@@ -1,0 +1,622 @@
+{
+  "eval_cases": 162,
+  "ranked_overall": [
+    {
+      "method": "dataset_policy_bioasq_hybrid_else_bm25",
+      "count": 162,
+      "recall_at_5": 0.716,
+      "precision_at_5": 0.1432,
+      "mrr": 0.6883
+    },
+    {
+      "method": "rrf_pool50_k10",
+      "count": 162,
+      "recall_at_5": 0.716,
+      "precision_at_5": 0.1432,
+      "mrr": 0.6792
+    },
+    {
+      "method": "rrf_pool100_k10",
+      "count": 162,
+      "recall_at_5": 0.716,
+      "precision_at_5": 0.1432,
+      "mrr": 0.6792
+    },
+    {
+      "method": "rrf_pool100_k60",
+      "count": 162,
+      "recall_at_5": 0.716,
+      "precision_at_5": 0.1432,
+      "mrr": 0.6621
+    },
+    {
+      "method": "rrf_pool50_k30",
+      "count": 162,
+      "recall_at_5": 0.7099,
+      "precision_at_5": 0.142,
+      "mrr": 0.6739
+    },
+    {
+      "method": "dense",
+      "count": 162,
+      "recall_at_5": 0.7099,
+      "precision_at_5": 0.142,
+      "mrr": 0.6733
+    },
+    {
+      "method": "rrf_pool100_k30",
+      "count": 162,
+      "recall_at_5": 0.7099,
+      "precision_at_5": 0.142,
+      "mrr": 0.6728
+    },
+    {
+      "method": "rrf_pool50_k60",
+      "count": 162,
+      "recall_at_5": 0.7099,
+      "precision_at_5": 0.142,
+      "mrr": 0.6687
+    },
+    {
+      "method": "rrf_pool50_k100",
+      "count": 162,
+      "recall_at_5": 0.7099,
+      "precision_at_5": 0.142,
+      "mrr": 0.6687
+    },
+    {
+      "method": "rrf_pool100_k100",
+      "count": 162,
+      "recall_at_5": 0.7099,
+      "precision_at_5": 0.142,
+      "mrr": 0.6537
+    },
+    {
+      "method": "bm25",
+      "count": 162,
+      "recall_at_5": 0.7037,
+      "precision_at_5": 0.1407,
+      "mrr": 0.6764
+    },
+    {
+      "method": "rrf_pool20_k10",
+      "count": 162,
+      "recall_at_5": 0.7037,
+      "precision_at_5": 0.1407,
+      "mrr": 0.6749
+    },
+    {
+      "method": "rrf_pool20_k30",
+      "count": 162,
+      "recall_at_5": 0.7037,
+      "precision_at_5": 0.1407,
+      "mrr": 0.6718
+    },
+    {
+      "method": "rrf_pool20_k60",
+      "count": 162,
+      "recall_at_5": 0.7037,
+      "precision_at_5": 0.1407,
+      "mrr": 0.6718
+    },
+    {
+      "method": "rrf_pool20_k100",
+      "count": 162,
+      "recall_at_5": 0.7037,
+      "precision_at_5": 0.1407,
+      "mrr": 0.6718
+    }
+  ],
+  "results": {
+    "dense": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.7099,
+        "precision_at_5": 0.142,
+        "mrr": 0.6733
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.1,
+          "precision_at_5": 0.02,
+          "mrr": 0.054
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "mrr": 0.92
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.9018
+        }
+      }
+    },
+    "bm25": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.7037,
+        "precision_at_5": 0.1407,
+        "mrr": 0.6764
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.04,
+          "precision_at_5": 0.008,
+          "mrr": 0.0167
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 0.98
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 0.9257
+        }
+      }
+    },
+    "rrf_pool20_k10": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.7037,
+        "precision_at_5": 0.1407,
+        "mrr": 0.6749
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.08,
+          "precision_at_5": 0.016,
+          "mrr": 0.055
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "mrr": 0.92
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.9077
+        }
+      }
+    },
+    "rrf_pool20_k30": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.7037,
+        "precision_at_5": 0.1407,
+        "mrr": 0.6718
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.08,
+          "precision_at_5": 0.016,
+          "mrr": 0.055
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "mrr": 0.9
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.9077
+        }
+      }
+    },
+    "rrf_pool20_k60": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.7037,
+        "precision_at_5": 0.1407,
+        "mrr": 0.6718
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.08,
+          "precision_at_5": 0.016,
+          "mrr": 0.055
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "mrr": 0.9
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.9077
+        }
+      }
+    },
+    "rrf_pool20_k100": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.7037,
+        "precision_at_5": 0.1407,
+        "mrr": 0.6718
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.08,
+          "precision_at_5": 0.016,
+          "mrr": 0.055
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "mrr": 0.9
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.9077
+        }
+      }
+    },
+    "rrf_pool50_k10": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.716,
+        "precision_at_5": 0.1432,
+        "mrr": 0.6792
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.12,
+          "precision_at_5": 0.024,
+          "mrr": 0.069
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "mrr": 0.92
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.9077
+        }
+      }
+    },
+    "rrf_pool50_k30": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.7099,
+        "precision_at_5": 0.142,
+        "mrr": 0.6739
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.1,
+          "precision_at_5": 0.02,
+          "mrr": 0.065
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "mrr": 0.8933
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.9077
+        }
+      }
+    },
+    "rrf_pool50_k60": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.7099,
+        "precision_at_5": 0.142,
+        "mrr": 0.6687
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.1,
+          "precision_at_5": 0.02,
+          "mrr": 0.0617
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "mrr": 0.8667
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.9077
+        }
+      }
+    },
+    "rrf_pool50_k100": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.7099,
+        "precision_at_5": 0.142,
+        "mrr": 0.6687
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.1,
+          "precision_at_5": 0.02,
+          "mrr": 0.0617
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "mrr": 0.8667
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.9077
+        }
+      }
+    },
+    "rrf_pool100_k10": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.716,
+        "precision_at_5": 0.1432,
+        "mrr": 0.6792
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.12,
+          "precision_at_5": 0.024,
+          "mrr": 0.069
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "mrr": 0.92
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.9077
+        }
+      }
+    },
+    "rrf_pool100_k30": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.7099,
+        "precision_at_5": 0.142,
+        "mrr": 0.6728
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.1,
+          "precision_at_5": 0.02,
+          "mrr": 0.065
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "mrr": 0.8867
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.9077
+        }
+      }
+    },
+    "rrf_pool100_k60": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.716,
+        "precision_at_5": 0.1432,
+        "mrr": 0.6621
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.12,
+          "precision_at_5": 0.024,
+          "mrr": 0.0657
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "mrr": 0.836
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.8941
+        }
+      }
+    },
+    "rrf_pool100_k100": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.7099,
+        "precision_at_5": 0.142,
+        "mrr": 0.6537
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.12,
+          "precision_at_5": 0.024,
+          "mrr": 0.0657
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.92,
+          "precision_at_5": 0.184,
+          "mrr": 0.7813
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.8941
+        }
+      }
+    },
+    "dataset_policy_bioasq_hybrid_else_bm25": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.716,
+        "precision_at_5": 0.1432,
+        "mrr": 0.6883
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.08,
+          "precision_at_5": 0.016,
+          "mrr": 0.055
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 0.98
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 0.9257
+        }
+      }
+    }
+  }
+}

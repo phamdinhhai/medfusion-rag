@@ -1,0 +1,41 @@
+{
+  "total_cases": 360,
+  "by_task_type": {
+    "caption_image": 50,
+    "fine_grained_adversarial_negation": 15,
+    "multi_hop_image_to_text": 20,
+    "qa_image": 63,
+    "qa_image_pathology": 50,
+    "qa_text": 162
+  },
+  "by_dataset": {
+    "bioasq": 50,
+    "medqa": 50,
+    "mimic_cxr": 85,
+    "pathvqa": 50,
+    "roco": 50,
+    "vqa_rad": 75
+  },
+  "by_modality": {
+    "both": 20,
+    "image": 163,
+    "text": 177
+  },
+  "pathvqa_cases": 50,
+  "multi_hop_cases": 20,
+  "fine_grained_adversarial_cases": 15,
+  "source_base": "D:\\Documents\\Project\\KS_Project_2\\eval_data\\eval_cases_with_pathvqa.json",
+  "output": "D:\\Documents\\Project\\KS_Project_2\\eval_data\\eval_cases_v2_full.json",
+  "added_multi_hop": 20,
+  "added_adversarial": 15,
+  "project_guide_minima": {
+    "pathvqa_cases_min": 30,
+    "multi_hop_cases_min": 20,
+    "fine_grained_adversarial_cases_min": 15
+  },
+  "passes_minima": {
+    "pathvqa": true,
+    "multi_hop": true,
+    "fine_grained_adversarial": true
+  }
+}

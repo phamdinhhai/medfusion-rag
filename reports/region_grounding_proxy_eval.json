@@ -1,0 +1,70 @@
+{
+  "suite": "region_grounding_proxy_eval",
+  "method": "deterministic full image + 3x3 grid + center crop with coarse CXR anatomical proxy labels",
+  "region_count": 11,
+  "chest_proxy_region_count": 9,
+  "regions": [
+    {
+      "region_id": "full",
+      "anatomical_proxy_label": "full_image",
+      "is_chest_specific_proxy": false
+    },
+    {
+      "region_id": "grid_0_0",
+      "anatomical_proxy_label": "right_upper_lung_or_shoulder",
+      "is_chest_specific_proxy": true
+    },
+    {
+      "region_id": "grid_0_1",
+      "anatomical_proxy_label": "upper_mediastinum",
+      "is_chest_specific_proxy": true
+    },
+    {
+      "region_id": "grid_0_2",
+      "anatomical_proxy_label": "left_upper_lung_or_shoulder",
+      "is_chest_specific_proxy": true
+    },
+    {
+      "region_id": "grid_1_0",
+      "anatomical_proxy_label": "right_mid_lung",
+      "is_chest_specific_proxy": true
+    },
+    {
+      "region_id": "grid_1_1",
+      "anatomical_proxy_label": "cardiac_silhouette_hilum",
+      "is_chest_specific_proxy": true
+    },
+    {
+      "region_id": "grid_1_2",
+      "anatomical_proxy_label": "left_mid_lung",
+      "is_chest_specific_proxy": true
+    },
+    {
+      "region_id": "grid_2_0",
+      "anatomical_proxy_label": "right_lower_lung_costophrenic_angle",
+      "is_chest_specific_proxy": true
+    },
+    {
+      "region_id": "grid_2_1",
+      "anatomical_proxy_label": "lower_mediastinum_upper_abdomen",
+      "is_chest_specific_proxy": true
+    },
+    {
+      "region_id": "grid_2_2",
+      "anatomical_proxy_label": "left_lower_lung_costophrenic_angle",
+      "is_chest_specific_proxy": true
+    },
+    {
+      "region_id": "center",
+      "anatomical_proxy_label": "cardiomediastinal_center",
+      "is_chest_specific_proxy": false
+    }
+  ],
+  "claim_level": "region-aware proposal/explainability proxy",
+  "not_claimed": [
+    "lesion-level localization",
+    "expert-verified heatmap",
+    "token-to-patch alignment",
+    "clinical visual grounding"
+  ]
+}

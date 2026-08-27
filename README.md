@@ -1,303 +1,252 @@
-# Medical Multimodal Fine-grained RAG Agent
+# MedFusion RAG
 
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
-[![Status](https://img.shields.io/badge/status-in%20development-orange)](./ROADMAP.md)
-[![Tests](https://img.shields.io/badge/tests-8%20passed-green)](./tests/)
-[![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+> A fine-grained multimodal Retrieval-Augmented Generation system for medical text and images.
 
-> **Đồ án 2 — Chương trình Kỹ sư AI**  
-> Multimodal Fine-grained RAG-based AI Agent cho domain y tế: nhận query text + ảnh X-quang/MRI/pathology, thực hiện retrieval đa phương thức, fuse evidence, sinh câu trả lời có citation.
+MedFusion RAG combines canonical medical datasets, hybrid text retrieval, medical image retrieval, bounded agentic reasoning, and traceable citations in one reproducible research pipeline. It accepts text or text-plus-image queries and returns evidence-grounded answers linked back to dataset records and source images.
 
----
+> **Project context:** Đồ án 2 — Chương trình Kỹ sư Generative AI, Đại học Bách khoa Hà Nội.
 
-## Trạng thái hiện tại
+## Highlights
 
-| Phase | Mô tả | Trạng thái |
-|---|---|---|
-| **Baseline RAG** | BM25 + TF-IDF + extractive generator | ✅ Done |
-| **Data pipeline** | 6 datasets, 69K docs, 49K images, canonical JSONL | ✅ Done |
-| **Evaluation** | Recall@k, MRR, routing accuracy, ablation A/B/C/D | ✅ Done |
-| **Model wrappers** | BioCLIP, BioMedBERT, Qwen2.5-VL, BGE Reranker | ✅ Done |
-| **Qdrant indexing** | Multi-vector indexer, 5-patch image chunking | ✅ Done |
-| **LangGraph Agent** | Decomposer → Retriever → Decision → Generator | ✅ Done |
-| **Advanced eval** | EM/F1, per-dataset metrics, RAGAS fallback, free-form quality proxies | ✅ Done |
-| **Gradio Demo** | Interactive UI với image upload, local validation pending | 🔄 Ready to test |
-| **Full benchmark** | 200 VQA-RAD + 100 MedQA + 50 MIMIC-CXR / cloud larger run | ⏳ Optional next step |
+- **Multimodal retrieval:** retrieves medical passages, reports, captions, and images.
+- **Fine-grained evidence:** chunks text at approximately 150–400 tokens instead of retrieving entire documents.
+- **Hybrid search:** combines dense embeddings, BM25, FAISS/Qdrant, and reranking.
+- **Medical vision:** supports BiomedCLIP-based image embeddings and image-aware retrieval.
+- **Bounded agent:** routes queries through a controlled ReAct-style loop with a fixed tool budget.
+- **Traceable citations:** binds answers to `dataset`, `record_id`, `image_path`, and text spans where available.
+- **Reproducible evaluation:** includes retrieval, answer, citation, fine-grained, safety, and ablation workflows.
 
----
+## Supported datasets
 
-## Kiến trúc tổng thể
+| Dataset | Local records | Modality | Primary role |
+|---|---:|---|---|
+| MedQA | 12,723 | Text QA | Medical knowledge retrieval and QA |
+| BioASQ | 8,216 | Biomedical text QA | Biomedical evidence retrieval |
+| VQA-RAD | 2,244 | Image + QA | Radiology visual question answering |
+| PathVQA | 3,600 | Image + QA | Pathology VQA; local subset capped below 1 GB |
+| ROCO | 12,415 | Image + caption | Medical image-caption retrieval; local 2.5 GB subset |
+| MIMIC-CXR | 30,633 | Report + image | Chest radiograph report/image retrieval |
 
-```
-Query (text + image)
-        │
-        ▼
-┌─────────────────────────────────────────────────────┐
-│  LAYER 1 — Data & Knowledge Base                    │
-│  MedQA | BioASQ | VQA-RAD | ROCO | MIMIC-CXR |     │
-│  PathVQA → Canonical JSONL → data/<dataset>/        │
-└──────────────────────┬──────────────────────────────┘
-                       │ ingest
-┌──────────────────────▼──────────────────────────────┐
-│  LAYER 2 — Multimodal Indexing                      │
-│  BioMedBERT (1024-dim) → Qdrant text_chunks         │
-│  BioCLIP (512-dim) + 5-patch → Qdrant image_patches │
-│  Fallback: BM25 + TF-IDF → joblib index            │
-└──────────────────────┬──────────────────────────────┘
-                       │ query
-┌──────────────────────▼──────────────────────────────┐
-│  LAYER 3 — LangGraph Agent                         │
-│  decompose_query (VLM / rule-based router)          │
-│    ├── retrieve_text: Dense + BM25 + BGE rerank     │
-│    └── retrieve_visual: BioCLIP → ROI crop → score  │
-│  fuse_and_verify + generate_answer (Qwen2.5-VL)     │
-└──────────────────────┬──────────────────────────────┘
-                       │ evaluate
-┌──────────────────────▼──────────────────────────────┐
-│  LAYER 4 — Evaluation                               │
-│  Recall@k | MRR | Routing accuracy | RAGAS          │
-│  Ablation A/B/C/D | Error analysis                  │
-└─────────────────────────────────────────────────────┘
+Datasets are not committed to Git. Access and usage remain subject to each dataset's license and, for gated datasets such as MIMIC-CXR, its credentialing requirements.
+
+## Architecture
+
+```text
+User query (text or text + image)
+        |
+        v
+Query classifier / translator
+        |
+        v
+Bounded agent loop (max 4 tool calls)
+        |
+        +--> hybrid text search
+        +--> image search
+        +--> concept filtering
+        +--> reranking
+        |
+        v
+Evidence quality and clinical consistency checks
+        |
+        v
+Answer synthesis -> citation binding -> grounded response
 ```
 
----
+### Retrieval stack
 
-## Cài đặt nhanh
+| Layer | Default implementation |
+|---|---|
+| Text embeddings | `BAAI/bge-base-en-v1.5` |
+| Image embeddings | `microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224` |
+| Sparse retrieval | BM25 (`rank-bm25`) |
+| Vector search | FAISS and/or Qdrant |
+| Reranker | `cross-encoder/ms-marco-MiniLM-L-6-v2` |
+| Answer synthesis | OpenRouter/OpenAI-compatible API |
+| Demo | Streamlit |
+
+## Repository layout
+
+```text
+medfusion-rag/
+├── config.py                 # Central paths, models, and runtime configuration
+├── src/
+│   ├── adapters/             # Dataset-specific normalization adapters
+│   ├── pipeline/             # Validation, chunking, deduplication, corpus building
+│   ├── indexing/             # Text/image embeddings, FAISS, and Qdrant
+│   ├── retrieval/            # Hybrid text, image, concept, region, and reranking
+│   ├── agent/                # Routing, bounded agent loop, synthesis, safety checks
+│   ├── eval/                 # Retrieval, answer, citation, product, and ablation metrics
+│   ├── app/                  # Streamlit application
+│   └── schema.py             # Shared data contracts
+├── scripts/                  # Reproducible pipeline and evaluation entry points
+├── notebooks/                # Kaggle GPU embedding workflows
+├── docs/                     # Workflow and operational documentation
+├── reports/                  # Small, versioned experiment summaries
+└── requirements.txt
+```
+
+Raw datasets, generated corpus files, vectors, indexes, logs, model weights, and credentials are intentionally excluded through `.gitignore`.
+
+## Installation
 
 ### Requirements
 
-- Python ≥ 3.10
-- (Optional) CUDA GPU ≥ 16GB cho Qwen2.5-VL local inference
-- (Optional) Docker cho Qdrant persistent storage
+- Python 3.10 or newer
+- Git
+- Optional: CUDA-capable GPU for embedding generation
+- Optional: Docker for local Qdrant
 
-### Baseline (không cần GPU)
-
-```powershell
-# Clone và cài package
-git clone <repo-url>
-cd KS_Project_2
-python -m pip install -e .
-
-# Build index từ data đã có
-python -m medical_rag build-index --data-dir data --index-dir data/processed/indexes
-
-# Query thử
-python -m medical_rag query "pneumonia treatment" --index-dir data/processed/indexes --top-k 5
-```
-
-### Full system (có GPU + Docker)
+### Windows quick setup
 
 ```powershell
-# Cài full dependencies
-python -m pip install -e ".[gpu,qdrant,agent,eval]"
-
-# Start Qdrant
-docker run -d -p 6333:6333 -v ${PWD}/qdrant_storage:/qdrant/storage qdrant/qdrant
-
-# Build Qdrant index (cần model downloads lần đầu)
-python -m medical_rag build-qdrant-index --data-dir data --limit 500
+git clone https://github.com/phamdinhhai/medfusion-rag.git
+Set-Location medfusion-rag
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
 ```
 
----
-
-## Recommended deployment for RTX 3050 4GB
-
-For the target laptop profile, do **not** self-host Qwen-VL or build full embeddings locally.
-Use the split workflow below:
-
-| Runtime | Responsibility |
-|---|---|
-| **Kaggle / Colab** | BioMedBERT/BioCLIP embedding, BGE reranking, Qdrant index build, benchmark/ablation |
-| **Laptop** | Gradio/CLI QA app, local smoke tests, baseline experiments |
-| **OpenRouter** | Gemini 2.5 Flash VLM/LLM generation and visual grounding |
-| **Qdrant** | Local/in-memory debug or Qdrant Cloud persistent vector store |
-
-Key commands:
+Alternatively, run:
 
 ```powershell
-# local diagnostics
-python -m medical_rag test-encoders --mock
-python -m medical_rag test-qdrant --qdrant-url :memory:
-python -m medical_rag test-openrouter
-
-# Kaggle/Colab real indexing
-python scripts/colab_workflow.py build-index-resumable --data-dir data --qdrant-url $QDRANT_URL --datasets all --modality both --image-mode full_only --max-minutes 100 --use-cloud-auth
-
-# app on laptop
-python demo/app.py --use-agent --use-qdrant
+.\setup.bat
 ```
 
-Full runbooks:
+## Configuration
 
-- [docs/02-development/deployment.md](docs/02-development/deployment.md)
-- [docs/02-development/kaggle-workflow.md](docs/02-development/kaggle-workflow.md)
+Keep API keys outside source control. Create a local `.env` file or set environment variables in your shell:
 
----
+```dotenv
+LLM_PROVIDER=openrouter
+OPENROUTER_API_KEY=your_key_here
+OPENROUTER_MODEL=openrouter/owl-alpha
+USE_LLM_SYNTHESIS=1
 
-## Sử dụng
+# Optional Qdrant configuration
+QDRANT_HOST=localhost
+QDRANT_PORT=6333
+```
 
-### CLI commands
+The main defaults are defined in `config.py`. Set `RAG_ENV=kaggle` when using the Kaggle data/output layout.
+
+## Data preparation
+
+Place authorized datasets under `data/processed/` using the canonical processed filenames defined in `config.py`:
+
+```text
+data/processed/
+├── medqa_processed.jsonl
+├── bioasq_processed.jsonl
+├── vqa_rad_processed.jsonl
+├── pathvqa_processed.jsonl
+├── roco_processed.jsonl
+└── mimic_cxr_processed.jsonl
+```
+
+Run validation and build the unified corpus:
 
 ```powershell
-# Audit datasets
-python -m medical_rag audit-data --data-dir data
-
-# Build index
-python -m medical_rag build-index --data-dir data --index-dir data/processed/indexes --limit 500
-
-# Query
-python -m medical_rag query "chest xray pneumonia" --index-dir data/processed/indexes --top-k 5
-
-# Evaluate
-python -m medical_rag evaluate --eval-file data/eval_cases.json --index-dir data/processed/indexes
-
-# Ablation study
-python -m medical_rag ablate --eval-file data/eval_cases.json --output-dir outputs/ablation
-
-# Export static demo
-python -m medical_rag export-demo --output-dir demo
+python src/pipeline/validate_raw.py
+python scripts/run_m1_pipeline.py
 ```
 
-### Python API — Baseline pipeline
+Generated artifacts are written to `pipeline_output/` and remain untracked.
 
-```python
-from medical_rag.pipeline import MedicalRAGPipeline
-from medical_rag.config import RAGConfig
-from medical_rag.indexing import load_indexes
+## Indexing
 
-config = RAGConfig(index_dir="data/processed/indexes").resolved()
-pipeline = MedicalRAGPipeline(config)
-answer = pipeline.run("What treats pneumonia?")
-print(answer.answer)
+Build the fast BM25 baseline:
+
+```powershell
+python scripts/run_m2_bm25_quick.py
 ```
 
-### Python API — Agent pipeline
+Build text embeddings/indexes locally:
 
-```python
-from medical_rag.agents.graph import AgenticRAGPipeline
-
-pipeline = AgenticRAGPipeline({
-    "use_qdrant": True,         # requires Qdrant running
-    "use_vlm_generation": True, # requires GPU or API key
-    "use_fine_grained_visual": True,
-    "index_dir": "data/processed/indexes",
-})
-result = pipeline.run("What does this chest X-ray show?", image_path="xray.jpg")
-print(result["answer"])
-print(result["citations"])
+```powershell
+python scripts/run_m2_text_index.py
 ```
 
----
+GPU-oriented text and image embedding workflows are available in:
 
-## Cấu trúc thư mục
+- `notebooks/kaggle_text_embedding.py`
+- `notebooks/kaggle_image_embedding.py`
 
-```
-KS_Project_2/
-├── data/                        # Datasets (không commit lên git)
-│   ├── medqa/                   # 12,723 docs — text-only QA
-│   ├── bioasq/                  # 8,216 docs — biomedical QA
-│   ├── vqa_rad/                 # 2,244 — visual QA radiology
-│   ├── roco/                    # 12,415 — medical image captions
-│   ├── mimic_cxr/               # 30,633 — chest X-ray reports
-│   ├── pathvqa/                 # 3,600 — pathology VQA
-│   └── processed/               # Legacy processed JSONL + joblib index
-│       └── indexes/             # rag_indexes.joblib (baseline index)
-├── src/medical_rag/             # Main Python package
-│   ├── agents/                  # LangGraph agent nodes (Phase 3)
-│   ├── models/                  # BioCLIP, BioMedBERT, Qwen2.5-VL (Phase 1)
-│   ├── ingestion/               # Chunker + Qdrant indexer (Phase 2)
-│   ├── retrieval/               # Baseline BM25+TF-IDF retrievers
-│   ├── data_tools/              # Dataset canonicalization
-│   ├── pipeline.py              # Baseline MedicalRAGPipeline
-│   ├── config.py                # RAGConfig (all settings)
-│   ├── schema.py                # Pydantic data models
-│   └── __main__.py              # CLI entrypoint
-├── docs/                        # Documentation
-├── tests/                       # Pytest smoke tests
-├── scripts/                     # Dataset download utilities
-├── outputs/                     # Evaluation results, ablation JSONs
-├── demo/                        # Static HTML demo export
-└── pyproject.toml               # Package config + dependencies
+Qdrant can be started locally with:
+
+```powershell
+docker run -d --name medfusion-qdrant -p 6333:6333 qdrant/qdrant
 ```
 
-Xem thêm: [docs/02-development/folder-structure.md](./docs/02-development/folder-structure.md)
+## Query and agent workflows
 
----
+Useful smoke/demo entry points include:
 
-## Datasets
+```powershell
+python scripts/search_text_cli.py
+python scripts/search_image_cli.py
+python scripts/run_agent_smoke.py
+python scripts/run_agent_text_demo.py
+python scripts/run_agent_multimodal_demo.py
+```
 
-| Dataset | Records | Modality | Source |
-|---|---:|---|---|
-| MedQA | 12,723 | Text | Local JSONL |
-| BioASQ | 8,216 | Text | HuggingFace |
-| VQA-RAD | 2,244 | Text + Image | HuggingFace |
-| ROCO | 12,415 | Image (caption) | Local 2.5GB subset |
-| MIMIC-CXR | 30,633 | Report + X-ray | HuggingFace (credentialed) |
-| PathVQA | 3,600 | Pathology image | HuggingFace (1GB subset) |
+Run the Streamlit interface:
 
----
+```powershell
+streamlit run src/app/streamlit_app.py
+```
 
-## Tech stack
+## Evaluation
 
-| Component | Library | Version |
-|---|---|---|
-| Agent framework | LangGraph | ≥0.2.28 |
-| Vector DB | Qdrant | latest |
-| Image embedding | BioCLIP | open_clip_torch |
-| Text embedding | BioMedBERT-large | transformers |
-| VLM | Qwen2.5-VL-7B-Instruct | 4-bit quant |
-| Reranker | BGE-reranker-v2-m3 | transformers |
-| Evaluation | RAGAS | ≥0.2 |
-| Baseline retrieval | rank-bm25 + scikit-learn | — |
+The repository includes scripts for retrieval, answer quality, citation quality, multimodal robustness, safety, confidence calibration, and ablation studies.
 
----
+```powershell
+python scripts/run_m2_baseline_eval.py
+python scripts/run_answer_accuracy_eval.py
+python scripts/run_finegrained_ablation.py
+python scripts/run_e2e_medical_safety_tests.py
+python scripts/run_final_validation.py
+```
 
-## Kết quả hiện tại
+Additional dataset-specific and diagnostic workflows are available under `scripts/`.
 
-Kết quả tổng hợp từ `TASK.md`, `outputs/ablation_full/`, và `outputs/benchmark/`:
+## Project status
 
-| Profile | Mô tả | Recall@5 | MRR@5 | Routing | Image Recall |
-|---|---|---:|---:|---:|---:|
-| A | Text-only TF-IDF | 0.4291 | 0.4054 | 0.5891 | 0.0000 |
-| B | Text-only + rerank | 0.4291 | 0.4054 | 0.5891 | 0.0000 |
-| C | Image branch + Weighted RRF | **0.8145** | **0.6812** | 0.7127 | **0.9204** |
-| D | Full baseline | 0.8073 | 0.6781 | 0.7127 | 0.9204 |
+The project currently contains an end-to-end research implementation for:
 
-Advanced baseline:
+- canonical six-dataset ingestion,
+- unified text/image corpus construction,
+- BM25 and neural indexing workflows,
+- hybrid multimodal retrieval,
+- bounded medical RAG agent orchestration,
+- citation and evidence-quality checks,
+- evaluation and ablation tooling,
+- Streamlit demonstration UI.
 
-| Metric | Value |
-|---|---:|
-| Recall@5 | 0.8073 |
-| MRR@5 | 0.6781 |
-| Routing accuracy | 0.7127 |
-| Exact Match | 0.0000 |
-| Token F1 | 0.0181 |
+Large-scale embedding generation and full benchmark reproduction depend on local/Kaggle compute, authorized datasets, and optional external model/API access.
 
-> [!NOTE]
-> Exact Match và Token F1 thấp vì generator hiện trả lời dạng evidence draft/citation-rich,
-> không phải short-form answer. Project đã bổ sung các quality proxy nhẹ như
-> answer non-empty, citation coverage, evidence overlap và groundedness proxy để báo cáo công bằng hơn.
+## Reproducibility and data policy
 
-Điểm cần cải thiện tiếp:
+- Dataset binaries and protected medical data are never committed to this repository.
+- Generated embeddings and vector indexes are reproducible artifacts, not source files.
+- PathVQA is locally constrained below 1 GB; ROCO uses a 2.5 GB subset.
+- Randomized evaluation workflows should record seeds and configuration in reports.
+- Do not commit `.env`, API keys, Kaggle credentials, or Qdrant snapshots.
 
-- BioASQ retrieval còn yếu trong local benchmark.
-- Clean OpenRouter/Qdrant benchmark đã ổn nhưng mới ở small set 6 cases.
-- Gradio demo đã sẵn sàng để test local nhưng chưa được xác nhận như final deployment.
+## Medical-use disclaimer
 
----
-
-## Đóng góp
-
-Xem [CONTRIBUTING.md](./CONTRIBUTING.md) và [docs/02-development/coding-standards.md](./docs/02-development/coding-standards.md).
+> [!WARNING]
+> MedFusion RAG is a research and educational project. It is not a medical device and must not be used for diagnosis, treatment decisions, or emergency guidance. Model outputs can be incomplete or incorrect and require review by qualified healthcare professionals.
 
 ## License
 
-MIT — xem [LICENSE](./LICENSE).
+Source code licensing is provided in `LICENSE`. Dataset and pretrained-model licenses are governed by their respective owners and may impose additional restrictions.
 
-## Tài liệu tham khảo
+## Citation
 
-Papers được tham khảo trong `src/support_repo/`:
-- **MMed-RAG** (ICLR 2025): Medical multimodal RAG baseline
-- **HM-RAG** (ACM MM 2025): Hierarchical multi-agent RAG
-- **VimRAG/VRAG**: Progressive visual retrieval, coarse-to-fine
-- **A-MAR**: Adaptive retrieval loop, structured reasoning
+If this repository supports your work, cite the repository URL and the exact commit used to reproduce your experiments:
+
+```text
+https://github.com/phamdinhhai/medfusion-rag
+```

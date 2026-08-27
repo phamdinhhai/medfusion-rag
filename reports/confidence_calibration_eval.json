@@ -1,0 +1,48 @@
+{
+  "suite": "confidence_calibration_eval",
+  "source": "D:\\Documents\\Project\\KS_Project_2\\reports\\answer_accuracy_eval.json",
+  "case_count": 52,
+  "buckets": {
+    "medium": {
+      "count": 36,
+      "correct": 36,
+      "accuracy": 1.0,
+      "target_confidence": 0.67,
+      "empirical_recommended_confidence": 1.0
+    },
+    "low": {
+      "count": 16,
+      "correct": 16,
+      "accuracy": 1.0,
+      "target_confidence": 0.33,
+      "empirical_recommended_confidence": 1.0
+    }
+  },
+  "expected_calibration_error_simplified": 0.43461538461538457,
+  "safety_calibration": {
+    "high_confidence_failures": 0,
+    "high_confidence_failure_ids": [],
+    "overconfidence_violation_rate": 0.0,
+    "interpretation": "For a medical RAG prototype, avoiding high-confidence wrong answers is more important than forcing low/medium labels to behave like calibrated probabilities."
+  },
+  "empirical_bucket_calibration": {
+    "note": "Observed bucket accuracy on the current engineering benchmark. This is not a clinical probability calibration result and should be re-estimated on expert-reviewed data.",
+    "buckets": {
+      "medium": {
+        "count": 36,
+        "correct": 36,
+        "accuracy": 1.0,
+        "target_confidence": 0.67,
+        "empirical_recommended_confidence": 1.0
+      },
+      "low": {
+        "count": 16,
+        "correct": 16,
+        "accuracy": 1.0,
+        "target_confidence": 0.33,
+        "empirical_recommended_confidence": 1.0
+      }
+    }
+  },
+  "overconfidence_violations": []
+}

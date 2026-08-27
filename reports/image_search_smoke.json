@@ -1,0 +1,60 @@
+{
+  "mode": "text_to_image",
+  "query": "Find chest xray images with pneumonia",
+  "image": null,
+  "top_k": 5,
+  "latency_ms": 19123.967170715332,
+  "tool_latency_ms": 19123.967170715332,
+  "index_dir": "D:\\Documents\\Project\\KS_Project_2\\pipeline_output\\indexes",
+  "result_count": 5,
+  "results": [
+    {
+      "global_id": "roco:main:main-9063",
+      "dataset": "roco",
+      "score": 0.45589447021484375,
+      "text_snippet": "Chest X-ray shows Loeffler's-like syndrome due to concomitant ALL and Strongyloidiasis (left)",
+      "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\roco\\hf_subset_2_5gb\\images\\ROCOv2_2023_train_009090.png",
+      "cui": [
+        "C1306645",
+        "C0817096",
+        "C1996865"
+      ]
+    },
+    {
+      "global_id": "mimic_cxr:main:main-24936",
+      "dataset": "mimic_cxr",
+      "score": 0.4546384811401367,
+      "text_snippet": "Underlying trauma board and other external artifact partially obscure the view. Given this, no focal consolidation, pleural effusion, or evidence of pneumothorax is seen. The cardiac and mediastinal s",
+      "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\mimic_cxr\\images\\main\\main_24936.jpg",
+      "cui": []
+    },
+    {
+      "global_id": "mimic_cxr:main:main-20833",
+      "dataset": "mimic_cxr",
+      "score": 0.450866162776947,
+      "text_snippet": "Allowing for the overlying trauma board, there is no traumatic injury is identified. There are low lung volumes. The lungs are clear without focal consolidation, pneumothorax or large effusion. The le",
+      "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\mimic_cxr\\images\\main\\main_20833.jpg",
+      "cui": []
+    },
+    {
+      "global_id": "roco:main:main-8390",
+      "dataset": "roco",
+      "score": 0.4491390883922577,
+      "text_snippet": "Chest radiograph showing right lower lobe pneumonia",
+      "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\roco\\hf_subset_2_5gb\\images\\ROCOv2_2023_train_008416.png",
+      "cui": [
+        "C1306645",
+        "C0817096",
+        "C1996865"
+      ]
+    },
+    {
+      "global_id": "mimic_cxr:main:main-8479",
+      "dataset": "mimic_cxr",
+      "score": 0.44847720861434937,
+      "text_snippet": "Portable semi-upright radiograph of the chest demonstrates well-expanded clear lungs. All cardiac and mediastinal contours are normal and there is no increase in mediastinal density to suggest the pre",
+      "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\mimic_cxr\\images\\main\\main_8479.jpg",
+      "cui": []
+    }
+  ]
+}

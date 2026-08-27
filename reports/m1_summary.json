@@ -1,0 +1,44 @@
+{
+  "all_ok": true,
+  "unified_corpus": {
+    "path": "D:\\Documents\\Project\\KS_Project_2\\pipeline_output\\unified_corpus.jsonl",
+    "exists": true,
+    "total_chunks": 114860,
+    "unique_chunk_ids": 114860,
+    "unique_parent_ids": 69831,
+    "by_dataset": {
+      "medqa": 12723,
+      "bioasq": 28805,
+      "vqa_rad": 2244,
+      "pathvqa": 3600,
+      "roco": 12415,
+      "mimic_cxr": 55073
+    },
+    "issues": []
+  },
+  "image_manifest": {
+    "path": "D:\\Documents\\Project\\KS_Project_2\\pipeline_output\\image_manifest.jsonl",
+    "exists": true,
+    "total_images": 48892,
+    "images_exist": 48892,
+    "images_missing": 0,
+    "by_dataset": {
+      "vqa_rad": 2244,
+      "pathvqa": 3600,
+      "roco": 12415,
+      "mimic_cxr": 30633
+    },
+    "issues": []
+  },
+  "expected_source_records": {
+    "medqa": 12723,
+    "bioasq": 8216,
+    "vqa_rad": 2244,
+    "pathvqa": 3600,
+    "roco": 12415,
+    "mimic_cxr": 30633
+  },
+  "expected_total_records": 69831,
+  "expected_total_images": 48892,
+  "total_issues": 0
+}

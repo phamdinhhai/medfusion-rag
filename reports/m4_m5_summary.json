@@ -1,0 +1,120 @@
+{
+  "m4_ablation_summary": "D:\\Documents\\Project\\KS_Project_2\\reports\\m4_ablation_summary.md",
+  "m5_demo_checklist": "D:\\Documents\\Project\\KS_Project_2\\reports\\m5_demo_checklist.md",
+  "ablations": [
+    {
+      "ablation": "Dense-only vs Hybrid text",
+      "status": "DONE",
+      "primary_result": "Dense Recall@5=0.7407; Hybrid Recall@5=0.7222",
+      "decision": "Use dense BGE/FAISS as official text baseline; keep BM25 as fallback because RRF did not improve."
+    },
+    {
+      "ablation": "Image retrieval BiomedCLIP",
+      "status": "DONE_BASELINE",
+      "primary_result": "Overall Recall@5=0.2270; ROCO Recall@5=0.7000",
+      "decision": "BiomedCLIP image FAISS works well for ROCO captions; QA/report-style image cases need routing/query rewriting."
+    },
+    {
+      "ablation": "With/without lightweight image rerank",
+      "status": "SMOKE_DONE",
+      "primary_result": "Pneumonia caption moved from rank 4 to rank 1 in image_search smoke test.",
+      "decision": "Keep rule rerank for disease-specific text-to-image queries."
+    },
+    {
+      "ablation": "With/without concept_filter",
+      "status": "SMOKE_DONE",
+      "primary_result": "Explicit CUI query C0041618 returns top-5 ROCO candidates with CUI overlap.",
+      "decision": "Use concept filter for explicit CUI/ROCO concept queries; avoid perturbing normal disease search."
+    },
+    {
+      "ablation": "Single-hop forced vs bounded multi-hop agent",
+      "status": "SMOKE_DONE",
+      "primary_result": "M3 test multi_hop_image_to_text PASS with route image_search -> linked_text -> text_search_multihop; tool_calls=2.",
+      "decision": "Keep bounded multi-hop route for report/caption/explain/determine image queries."
+    },
+    {
+      "ablation": "Document-level vs Chunk-level",
+      "status": "TODO",
+      "primary_result": "Not yet run as a quantitative ablation.",
+      "decision": "Use current chunk-level index for final demo; document as future/remaining ablation if time is limited."
+    },
+    {
+      "ablation": "BiomedCLIP vs vanilla CLIP",
+      "status": "TODO",
+      "primary_result": "Vanilla CLIP vectors/index not built yet.",
+      "decision": "Required for final report if time permits; current baseline is BiomedCLIP only."
+    }
+  ],
+  "demo_queries": [
+    {
+      "name": "Text QA",
+      "query": "What is the treatment for pneumonia?",
+      "expected_route": "text_search"
+    },
+    {
+      "name": "Disease-specific image search",
+      "query": "Find chest xray images with pneumonia",
+      "expected_route": "image_search with disease rerank"
+    },
+    {
+      "name": "Concept/CUI image search",
+      "query": "Find ROCO concept images with C0041618",
+      "expected_route": "image_search_text_concept_filter"
+    },
+    {
+      "name": "Multi-hop image-to-text",
+      "query": "For this chest X-ray, first retrieve the matching image and then use its linked report to determine whether pleural effusion is described.",
+      "expected_route": "image_search -> linked_text -> text_search_multihop"
+    },
+    {
+      "name": "Circuit breaker",
+      "query": "What is the weather and stock price in Tokyo tomorrow?",
+      "expected_route": "out_of_domain, 0 tool calls"
+    }
+  ],
+  "m3_tests": {
+    "passed": 5,
+    "total": 5
+  },
+  "eval_v2": {
+    "total_cases": 360,
+    "by_task_type": {
+      "caption_image": 50,
+      "fine_grained_adversarial_negation": 15,
+      "multi_hop_image_to_text": 20,
+      "qa_image": 63,
+      "qa_image_pathology": 50,
+      "qa_text": 162
+    },
+    "by_dataset": {
+      "bioasq": 50,
+      "medqa": 50,
+      "mimic_cxr": 85,
+      "pathvqa": 50,
+      "roco": 50,
+      "vqa_rad": 75
+    },
+    "by_modality": {
+      "both": 20,
+      "image": 163,
+      "text": 177
+    },
+    "pathvqa_cases": 50,
+    "multi_hop_cases": 20,
+    "fine_grained_adversarial_cases": 15,
+    "source_base": "D:\\Documents\\Project\\KS_Project_2\\eval_data\\eval_cases_with_pathvqa.json",
+    "output": "D:\\Documents\\Project\\KS_Project_2\\eval_data\\eval_cases_v2_full.json",
+    "added_multi_hop": 20,
+    "added_adversarial": 15,
+    "project_guide_minima": {
+      "pathvqa_cases_min": 30,
+      "multi_hop_cases_min": 20,
+      "fine_grained_adversarial_cases_min": 15
+    },
+    "passes_minima": {
+      "pathvqa": true,
+      "multi_hop": true,
+      "fine_grained_adversarial": true
+    }
+  }
+}

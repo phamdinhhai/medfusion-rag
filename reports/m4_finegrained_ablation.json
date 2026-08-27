@@ -1,0 +1,1219 @@
+{
+  "ablation": "document_vs_chunk",
+  "status": "DONE",
+  "eval_case_file": "D:\\Documents\\Project\\KS_Project_2\\eval_data\\eval_cases_v2_aligned.json",
+  "cases_evaluated": 177,
+  "elapsed_seconds": 343.6,
+  "mapped_gold_ids": 177,
+  "existing_gold_ids": 177,
+  "gold_id_existence_rate": 1.0,
+  "unmapped_or_missing_examples": [],
+  "chunk_recall_at_5": 0.6497,
+  "doc_recall_at_5": 0.6497,
+  "chunk_avg_context_tokens": 66.0,
+  "doc_avg_context_tokens": 113.2,
+  "context_reduction_pct": 41.7,
+  "interpretation": "After canonical gold ID alignment, chunk recall@5=0.6497, doc recall@5=0.6497. Chunk-level context averages 66 tokens vs doc-level 113 tokens, a 41.7% context reduction.",
+  "per_query": [
+    {
+      "query": "A junior orthopaedic surgery resident is completing a carpal tunnel repair with the department chairman as the attending",
+      "raw_gold_id": "medqa-text-medqa-test-0",
+      "canonical_gold_parent": "medqa:test:test-0",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:test:test-0",
+        "medqa:train:train-1782",
+        "medqa:train:train-548",
+        "medqa:train:train-7466",
+        "medqa:train:train-6860"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:test:test-0:chunk:0",
+        "medqa:train:train-1782:chunk:0",
+        "medqa:train:train-548:chunk:0",
+        "medqa:train:train-7466:chunk:0",
+        "medqa:train:train-6860:chunk:0"
+      ],
+      "chunk_tokens": 107.6,
+      "doc_tokens": 107.6
+    },
+    {
+      "query": "A 62-year-old man presents to the physician because of incomplete healing of a chest wound. He recently had a triple cor",
+      "raw_gold_id": "medqa-text-medqa-test-254",
+      "canonical_gold_parent": "medqa:test:test-254",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:test:test-254",
+        "medqa:train:train-1568",
+        "medqa:train:train-2413",
+        "medqa:train:train-9510",
+        "medqa:test:test-209"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:test:test-254:chunk:0",
+        "medqa:train:train-1568:chunk:0",
+        "medqa:train:train-2413:chunk:0",
+        "medqa:train:train-9510:chunk:0",
+        "medqa:test:test-209:chunk:0"
+      ],
+      "chunk_tokens": 114.6,
+      "doc_tokens": 114.6
+    },
+    {
+      "query": "A 21-year-old old college student is brought to the emergency department by his roommates because he has been \"acting st",
+      "raw_gold_id": "medqa-text-medqa-test-508",
+      "canonical_gold_parent": "medqa:test:test-508",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:test:test-508",
+        "medqa:train:train-8326",
+        "medqa:train:train-1974",
+        "medqa:train:train-5935",
+        "medqa:train:train-6176"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:test:test-508:chunk:0",
+        "medqa:train:train-8326:chunk:0",
+        "medqa:train:train-1974:chunk:0",
+        "medqa:train:train-5935:chunk:0",
+        "medqa:train:train-6176:chunk:0"
+      ],
+      "chunk_tokens": 172.0,
+      "doc_tokens": 172.0
+    },
+    {
+      "query": "A 57-year-old man presents to his primary care physician for follow-up of his diabetes. He was diagnosed with type 2 dia",
+      "raw_gold_id": "medqa-text-medqa-test-762",
+      "canonical_gold_parent": "medqa:test:test-762",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:test:test-762",
+        "medqa:train:train-1387",
+        "medqa:train:train-5636",
+        "medqa:train:train-3115",
+        "medqa:train:train-2198"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:test:test-762:chunk:0",
+        "medqa:train:train-1387:chunk:0",
+        "medqa:train:train-5636:chunk:0",
+        "medqa:train:train-3115:chunk:0",
+        "medqa:train:train-2198:chunk:0"
+      ],
+      "chunk_tokens": 82.4,
+      "doc_tokens": 82.4
+    },
+    {
+      "query": "An 18-year-old male is brought in by fire rescue. The patient was an unrestrained passenger in a motor vehicle crash and",
+      "raw_gold_id": "medqa-text-medqa-test-1016",
+      "canonical_gold_parent": "medqa:test:test-1016",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:test:test-1016",
+        "medqa:train:train-2520",
+        "medqa:train:train-710",
+        "medqa:train:train-1547",
+        "medqa:train:train-4186"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:test:test-1016:chunk:0",
+        "medqa:train:train-2520:chunk:0",
+        "medqa:train:train-710:chunk:0",
+        "medqa:train:train-1547:chunk:0",
+        "medqa:train:train-4186:chunk:0"
+      ],
+      "chunk_tokens": 152.8,
+      "doc_tokens": 152.8
+    },
+    {
+      "query": "A 21-year-old college student comes to the physician because of daytime fatigue for 2 months. He has problems getting to",
+      "raw_gold_id": "medqa-text-medqa-test-1270",
+      "canonical_gold_parent": "medqa:test:test-1270",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:test:test-1270",
+        "medqa:train:train-6922",
+        "medqa:test:test-744",
+        "medqa:train:train-7475",
+        "medqa:train:train-7226"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:test:test-1270:chunk:0",
+        "medqa:train:train-6922:chunk:0",
+        "medqa:test:test-744:chunk:0",
+        "medqa:train:train-7475:chunk:0",
+        "medqa:train:train-7226:chunk:0"
+      ],
+      "chunk_tokens": 162.2,
+      "doc_tokens": 162.2
+    },
+    {
+      "query": "A 71-year-old man presents to his primary care physician because he is increasingly troubled by a tremor in his hands. H",
+      "raw_gold_id": "medqa-text-medqa-train-251",
+      "canonical_gold_parent": "medqa:train:train-251",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-251",
+        "medqa:train:train-4474",
+        "medqa:train:train-8679",
+        "medqa:train:train-495",
+        "medqa:validation:validation-939"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-251:chunk:0",
+        "medqa:train:train-4474:chunk:0",
+        "medqa:train:train-8679:chunk:0",
+        "medqa:train:train-495:chunk:0",
+        "medqa:validation:validation-939:chunk:0"
+      ],
+      "chunk_tokens": 145.0,
+      "doc_tokens": 145.0
+    },
+    {
+      "query": "A 28-year-old female in the 2nd trimester of pregnancy is diagnosed with primary Toxoplasma gondii infection. Her physic",
+      "raw_gold_id": "medqa-text-medqa-train-505",
+      "canonical_gold_parent": "medqa:train:train-505",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-505",
+        "medqa:train:train-9999",
+        "bioasq:train:train-2662",
+        "medqa:train:train-4834",
+        "bioasq:validation:validation-2762"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-505:chunk:0",
+        "medqa:train:train-9999:chunk:0",
+        "bioasq:train:train-2662:chunk:1",
+        "medqa:train:train-4834:chunk:0",
+        "bioasq:validation:validation-2762:chunk:1"
+      ],
+      "chunk_tokens": 77.8,
+      "doc_tokens": 160.2
+    },
+    {
+      "query": "In a lab experiment, a researcher treats early cells of the erythrocyte lineage with a novel compound called Pb82. Pb82 ",
+      "raw_gold_id": "medqa-text-medqa-train-759",
+      "canonical_gold_parent": "medqa:train:train-759",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-759",
+        "medqa:train:train-2161",
+        "medqa:train:train-4914",
+        "medqa:train:train-2041",
+        "medqa:train:train-1239"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-759:chunk:0",
+        "medqa:train:train-2161:chunk:0",
+        "medqa:train:train-4914:chunk:0",
+        "medqa:train:train-2041:chunk:0",
+        "medqa:train:train-1239:chunk:0"
+      ],
+      "chunk_tokens": 73.8,
+      "doc_tokens": 73.8
+    },
+    {
+      "query": "A 32-year-old man comes to the emergency department because of sharp chest pain for 3 days. The pain is retrosternal, 8 ",
+      "raw_gold_id": "medqa-text-medqa-train-1013",
+      "canonical_gold_parent": "medqa:train:train-1013",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-1013",
+        "medqa:validation:validation-32",
+        "medqa:validation:validation-975",
+        "medqa:train:train-2319",
+        "medqa:train:train-9128"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-1013:chunk:0",
+        "medqa:validation:validation-32:chunk:0",
+        "medqa:validation:validation-975:chunk:0",
+        "medqa:train:train-2319:chunk:0",
+        "medqa:train:train-9128:chunk:0"
+      ],
+      "chunk_tokens": 138.0,
+      "doc_tokens": 138.0
+    },
+    {
+      "query": "A 32-year-old man presents to the clinic for follow up for treatment of latent tuberculosis. He is a healthcare worker a",
+      "raw_gold_id": "medqa-text-medqa-train-1267",
+      "canonical_gold_parent": "medqa:train:train-1267",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-1267",
+        "medqa:train:train-7934",
+        "medqa:train:train-2931",
+        "medqa:train:train-3822",
+        "medqa:validation:validation-910"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-1267:chunk:0",
+        "medqa:train:train-7934:chunk:0",
+        "medqa:train:train-2931:chunk:0",
+        "medqa:train:train-3822:chunk:0",
+        "medqa:validation:validation-910:chunk:0"
+      ],
+      "chunk_tokens": 192.2,
+      "doc_tokens": 192.2
+    },
+    {
+      "query": "A 17-year-old girl comes to the emergency department because of numbness around her mouth and uncontrolled twitching of ",
+      "raw_gold_id": "medqa-text-medqa-train-1521",
+      "canonical_gold_parent": "medqa:train:train-1521",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-1521",
+        "medqa:train:train-5504",
+        "medqa:train:train-203",
+        "medqa:train:train-9936",
+        "medqa:train:train-2015"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-1521:chunk:0",
+        "medqa:train:train-5504:chunk:0",
+        "medqa:train:train-203:chunk:0",
+        "medqa:train:train-9936:chunk:0",
+        "medqa:train:train-2015:chunk:0"
+      ],
+      "chunk_tokens": 90.6,
+      "doc_tokens": 90.6
+    },
+    {
+      "query": "A 35-year-old man is brought to the emergency department 40 minutes after spilling hot oil over himself in a kitchen acc",
+      "raw_gold_id": "medqa-text-medqa-train-1775",
+      "canonical_gold_parent": "medqa:train:train-1775",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-4746",
+        "medqa:train:train-1775",
+        "medqa:train:train-4898",
+        "medqa:train:train-3983",
+        "medqa:train:train-5309"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-4746:chunk:0",
+        "medqa:train:train-1775:chunk:0",
+        "medqa:train:train-4898:chunk:0",
+        "medqa:train:train-3983:chunk:0",
+        "medqa:train:train-5309:chunk:0"
+      ],
+      "chunk_tokens": 114.4,
+      "doc_tokens": 114.4
+    },
+    {
+      "query": "A 72-year-old man presents to the emergency department with severe respiratory distress. He was diagnosed with metastati",
+      "raw_gold_id": "medqa-text-medqa-train-2029",
+      "canonical_gold_parent": "medqa:train:train-2029",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-2029",
+        "medqa:test:test-829",
+        "medqa:train:train-8171",
+        "medqa:train:train-6686",
+        "medqa:test:test-749"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-2029:chunk:0",
+        "medqa:test:test-829:chunk:0",
+        "medqa:train:train-8171:chunk:0",
+        "medqa:train:train-6686:chunk:0",
+        "medqa:test:test-749:chunk:0"
+      ],
+      "chunk_tokens": 115.0,
+      "doc_tokens": 115.0
+    },
+    {
+      "query": "A 58-year-old woman with a history of nephrolithiasis presents with fever and acute-onset right flank pain. The patient ",
+      "raw_gold_id": "medqa-text-medqa-train-2283",
+      "canonical_gold_parent": "medqa:train:train-2283",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-2283",
+        "medqa:train:train-1344",
+        "medqa:train:train-7198",
+        "medqa:test:test-710",
+        "medqa:train:train-4720"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-2283:chunk:0",
+        "medqa:train:train-1344:chunk:0",
+        "medqa:train:train-7198:chunk:0",
+        "medqa:test:test-710:chunk:0",
+        "medqa:train:train-4720:chunk:0"
+      ],
+      "chunk_tokens": 164.0,
+      "doc_tokens": 164.0
+    },
+    {
+      "query": "A 30-year-old man who was recently placed on TMP-SMX for a urinary tract infection presents to urgent care with a new ra",
+      "raw_gold_id": "medqa-text-medqa-train-2537",
+      "canonical_gold_parent": "medqa:train:train-2537",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-2537",
+        "medqa:train:train-6697",
+        "medqa:train:train-9451",
+        "medqa:train:train-6070",
+        "medqa:train:train-8986"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-2537:chunk:0",
+        "medqa:train:train-6697:chunk:0",
+        "medqa:train:train-9451:chunk:0",
+        "medqa:train:train-6070:chunk:0",
+        "medqa:train:train-8986:chunk:0"
+      ],
+      "chunk_tokens": 110.8,
+      "doc_tokens": 110.8
+    },
+    {
+      "query": "A 65-year-old obese woman presents with changes in her left breast. The patient states that, about a month ago, she noti",
+      "raw_gold_id": "medqa-text-medqa-train-2791",
+      "canonical_gold_parent": "medqa:train:train-2791",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-2791",
+        "medqa:train:train-7567",
+        "medqa:train:train-389",
+        "medqa:train:train-9251",
+        "medqa:test:test-646"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-2791:chunk:0",
+        "medqa:train:train-7567:chunk:0",
+        "medqa:train:train-389:chunk:0",
+        "medqa:train:train-9251:chunk:0",
+        "medqa:test:test-646:chunk:0"
+      ],
+      "chunk_tokens": 158.4,
+      "doc_tokens": 158.4
+    },
+    {
+      "query": "A previously healthy 15-year-old girl is brought to the physician by her parents for lethargy, increased thirst, and uri",
+      "raw_gold_id": "medqa-text-medqa-train-3045",
+      "canonical_gold_parent": "medqa:train:train-3045",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-3045",
+        "medqa:train:train-6586",
+        "medqa:train:train-1045",
+        "medqa:train:train-1847",
+        "medqa:train:train-5380"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-3045:chunk:0",
+        "medqa:train:train-6586:chunk:0",
+        "medqa:train:train-1045:chunk:0",
+        "medqa:train:train-1847:chunk:0",
+        "medqa:train:train-5380:chunk:0"
+      ],
+      "chunk_tokens": 92.6,
+      "doc_tokens": 92.6
+    },
+    {
+      "query": "Two days after undergoing an uncomplicated total thyroidectomy, a 63-year-old woman has acute, progressive chest pain. T",
+      "raw_gold_id": "medqa-text-medqa-train-3299",
+      "canonical_gold_parent": "medqa:train:train-3299",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-3299",
+        "medqa:train:train-10072",
+        "medqa:train:train-10128",
+        "medqa:train:train-7447",
+        "medqa:train:train-2227"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-3299:chunk:0",
+        "medqa:train:train-10072:chunk:0",
+        "medqa:train:train-10128:chunk:0",
+        "medqa:train:train-7447:chunk:0",
+        "medqa:train:train-2227:chunk:0"
+      ],
+      "chunk_tokens": 165.2,
+      "doc_tokens": 165.2
+    },
+    {
+      "query": "A 17-year-old girl comes to the physician because of a sore throat, fevers, and fatigue for the past 3 weeks. Her temper",
+      "raw_gold_id": "medqa-text-medqa-train-3553",
+      "canonical_gold_parent": "medqa:train:train-3553",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-3553",
+        "medqa:train:train-4533",
+        "medqa:train:train-6022",
+        "medqa:train:train-1023",
+        "medqa:train:train-3810"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-3553:chunk:0",
+        "medqa:train:train-4533:chunk:0",
+        "medqa:train:train-6022:chunk:0",
+        "medqa:train:train-1023:chunk:0",
+        "medqa:train:train-3810:chunk:0"
+      ],
+      "chunk_tokens": 108.0,
+      "doc_tokens": 108.0
+    },
+    {
+      "query": "A 45-year-old man presents to the physician with limb weakness over the last 24 hours. He is an otherwise healthy man wi",
+      "raw_gold_id": "medqa-text-medqa-train-3807",
+      "canonical_gold_parent": "medqa:train:train-3807",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-3807",
+        "medqa:train:train-9040",
+        "medqa:test:test-930",
+        "medqa:train:train-3099",
+        "medqa:train:train-6468"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-3807:chunk:0",
+        "medqa:train:train-9040:chunk:0",
+        "medqa:test:test-930:chunk:0",
+        "medqa:train:train-3099:chunk:0",
+        "medqa:train:train-6468:chunk:0"
+      ],
+      "chunk_tokens": 92.2,
+      "doc_tokens": 92.2
+    },
+    {
+      "query": "A 24-year-old African American college student comes to the office for a scheduled visit. He has been healthy, although ",
+      "raw_gold_id": "medqa-text-medqa-train-4061",
+      "canonical_gold_parent": "medqa:train:train-4061",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-4061",
+        "medqa:train:train-173",
+        "medqa:train:train-9910",
+        "medqa:train:train-6397",
+        "medqa:train:train-3922"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-4061:chunk:0",
+        "medqa:train:train-173:chunk:0",
+        "medqa:train:train-9910:chunk:0",
+        "medqa:train:train-6397:chunk:0",
+        "medqa:train:train-3922:chunk:0"
+      ],
+      "chunk_tokens": 157.2,
+      "doc_tokens": 157.2
+    },
+    {
+      "query": "A 54-year-old man is brought to the emergency department because of progressive tingling and weakness in both of his leg",
+      "raw_gold_id": "medqa-text-medqa-train-4315",
+      "canonical_gold_parent": "medqa:train:train-4315",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-4315",
+        "medqa:train:train-7135",
+        "medqa:train:train-6160",
+        "medqa:train:train-6946",
+        "medqa:validation:validation-649"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-4315:chunk:0",
+        "medqa:train:train-7135:chunk:0",
+        "medqa:train:train-6160:chunk:0",
+        "medqa:train:train-6946:chunk:0",
+        "medqa:validation:validation-649:chunk:0"
+      ],
+      "chunk_tokens": 139.0,
+      "doc_tokens": 139.0
+    },
+    {
+      "query": "Three days after admission to the intensive care unit for septic shock and bacteremia from a urinary tract infection, a ",
+      "raw_gold_id": "medqa-text-medqa-train-4569",
+      "canonical_gold_parent": "medqa:train:train-4569",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-4569",
+        "medqa:test:test-229",
+        "medqa:train:train-6292",
+        "medqa:validation:validation-304",
+        "medqa:train:train-7678"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-4569:chunk:0",
+        "medqa:test:test-229:chunk:0",
+        "medqa:train:train-6292:chunk:0",
+        "medqa:validation:validation-304:chunk:0",
+        "medqa:train:train-7678:chunk:0"
+      ],
+      "chunk_tokens": 169.8,
+      "doc_tokens": 169.8
+    },
+    {
+      "query": "A 34-year-old woman comes to the physician for evaluation of a breast lump she noticed 2 days ago while showering. She h",
+      "raw_gold_id": "medqa-text-medqa-train-4823",
+      "canonical_gold_parent": "medqa:train:train-4823",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 0.0,
+      "doc_hit": 0.0,
+      "retrieved_parents_top5": [
+        "medqa:test:test-437",
+        "medqa:train:train-3910",
+        "medqa:test:test-1145",
+        "medqa:train:train-1329",
+        "medqa:train:train-9289"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:test:test-437:chunk:0",
+        "medqa:train:train-3910:chunk:0",
+        "medqa:test:test-1145:chunk:0",
+        "medqa:train:train-1329:chunk:0",
+        "medqa:train:train-9289:chunk:0"
+      ],
+      "chunk_tokens": 79.4,
+      "doc_tokens": 79.4
+    },
+    {
+      "query": "A 21-year-old female presents to her psychiatrist for ongoing management of major depressive disorder. She has previousl",
+      "raw_gold_id": "medqa-text-medqa-train-5077",
+      "canonical_gold_parent": "medqa:train:train-5077",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:validation:validation-421",
+        "medqa:train:train-3443",
+        "medqa:train:train-5077",
+        "medqa:train:train-646",
+        "medqa:test:test-911"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:validation:validation-421:chunk:0",
+        "medqa:train:train-3443:chunk:0",
+        "medqa:train:train-5077:chunk:0",
+        "medqa:train:train-646:chunk:0",
+        "medqa:test:test-911:chunk:0"
+      ],
+      "chunk_tokens": 92.8,
+      "doc_tokens": 92.8
+    },
+    {
+      "query": "A 10-year-old boy presents to the emergency department accompanied by his parents with a swollen and painful right knee ",
+      "raw_gold_id": "medqa-text-medqa-train-5331",
+      "canonical_gold_parent": "medqa:train:train-5331",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-5331",
+        "medqa:validation:validation-630",
+        "medqa:train:train-7163",
+        "medqa:train:train-3106",
+        "medqa:train:train-9371"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-5331:chunk:0",
+        "medqa:validation:validation-630:chunk:0",
+        "medqa:train:train-7163:chunk:0",
+        "medqa:train:train-3106:chunk:0",
+        "medqa:train:train-9371:chunk:0"
+      ],
+      "chunk_tokens": 152.0,
+      "doc_tokens": 152.0
+    },
+    {
+      "query": "A 79-year-old man is admitted to the intensive care unit for hospital acquired pneumonia, a COPD flare, and acute heart ",
+      "raw_gold_id": "medqa-text-medqa-train-5585",
+      "canonical_gold_parent": "medqa:train:train-5585",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-5585",
+        "medqa:train:train-3918",
+        "medqa:train:train-824",
+        "medqa:train:train-5647",
+        "medqa:train:train-2018"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-5585:chunk:0",
+        "medqa:train:train-3918:chunk:0",
+        "medqa:train:train-824:chunk:0",
+        "medqa:train:train-5647:chunk:0",
+        "medqa:train:train-2018:chunk:0"
+      ],
+      "chunk_tokens": 109.4,
+      "doc_tokens": 109.4
+    },
+    {
+      "query": "A 19-year-old man is brought to the emergency department 35 minutes after being involved in a high-speed motor vehicle c",
+      "raw_gold_id": "medqa-text-medqa-train-5839",
+      "canonical_gold_parent": "medqa:train:train-5839",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-5839",
+        "medqa:train:train-5642",
+        "medqa:train:train-5309",
+        "medqa:train:train-6325",
+        "medqa:validation:validation-292"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-5839:chunk:0",
+        "medqa:train:train-5642:chunk:0",
+        "medqa:train:train-5309:chunk:0",
+        "medqa:train:train-6325:chunk:0",
+        "medqa:validation:validation-292:chunk:0"
+      ],
+      "chunk_tokens": 156.2,
+      "doc_tokens": 156.2
+    },
+    {
+      "query": "A 72-year-old man is brought in by ambulance to the hospital after being found down at home. On presentation, he appears",
+      "raw_gold_id": "medqa-text-medqa-train-6093",
+      "canonical_gold_parent": "medqa:train:train-6093",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-6093",
+        "medqa:train:train-486",
+        "medqa:train:train-566",
+        "medqa:train:train-8652",
+        "medqa:train:train-163"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-6093:chunk:0",
+        "medqa:train:train-486:chunk:0",
+        "medqa:train:train-566:chunk:0",
+        "medqa:train:train-8652:chunk:0",
+        "medqa:train:train-163:chunk:0"
+      ],
+      "chunk_tokens": 149.8,
+      "doc_tokens": 149.8
+    },
+    {
+      "query": "A 4-year-old boy is brought to the emergency department by his parents after 10 days of fever, varying from 38.0–40.0°C ",
+      "raw_gold_id": "medqa-text-medqa-train-6347",
+      "canonical_gold_parent": "medqa:train:train-6347",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-6347",
+        "medqa:train:train-2098",
+        "medqa:train:train-2033",
+        "medqa:train:train-1985",
+        "medqa:train:train-3637"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-6347:chunk:0",
+        "medqa:train:train-2098:chunk:0",
+        "medqa:train:train-2033:chunk:0",
+        "medqa:train:train-1985:chunk:0",
+        "medqa:train:train-3637:chunk:0"
+      ],
+      "chunk_tokens": 133.8,
+      "doc_tokens": 133.8
+    },
+    {
+      "query": "A 30-year-old woman comes to the physician because of difficulty sleeping. She is afraid of falling asleep and gets up e",
+      "raw_gold_id": "medqa-text-medqa-train-6601",
+      "canonical_gold_parent": "medqa:train:train-6601",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-6601",
+        "medqa:train:train-2058",
+        "medqa:train:train-1308",
+        "medqa:train:train-9869",
+        "medqa:train:train-2773"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-6601:chunk:0",
+        "medqa:train:train-2058:chunk:0",
+        "medqa:train:train-1308:chunk:0",
+        "medqa:train:train-9869:chunk:0",
+        "medqa:train:train-2773:chunk:0"
+      ],
+      "chunk_tokens": 112.2,
+      "doc_tokens": 112.2
+    },
+    {
+      "query": "A 34-year-old male visits the clinic with complaints of intermittent diarrhea over the past 6 months. He has lost 6.8 kg",
+      "raw_gold_id": "medqa-text-medqa-train-6855",
+      "canonical_gold_parent": "medqa:train:train-6855",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-6855",
+        "medqa:train:train-8694",
+        "medqa:train:train-441",
+        "medqa:train:train-3584",
+        "medqa:train:train-423"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-6855:chunk:0",
+        "medqa:train:train-8694:chunk:0",
+        "medqa:train:train-441:chunk:0",
+        "medqa:train:train-3584:chunk:0",
+        "medqa:train:train-423:chunk:0"
+      ],
+      "chunk_tokens": 184.8,
+      "doc_tokens": 184.8
+    },
+    {
+      "query": "A 65-year old man comes to the emergency department because of altered mental status for 1 day. He has had headaches, se",
+      "raw_gold_id": "medqa-text-medqa-train-7109",
+      "canonical_gold_parent": "medqa:train:train-7109",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-7109",
+        "medqa:train:train-2575",
+        "medqa:train:train-905",
+        "medqa:train:train-2085",
+        "medqa:validation:validation-1089"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-7109:chunk:0",
+        "medqa:train:train-2575:chunk:0",
+        "medqa:train:train-905:chunk:0",
+        "medqa:train:train-2085:chunk:0",
+        "medqa:validation:validation-1089:chunk:0"
+      ],
+      "chunk_tokens": 167.2,
+      "doc_tokens": 167.2
+    },
+    {
+      "query": "A 47-year-old patient returns to his primary care physician after starting aspirin two weeks ago for primary prevention ",
+      "raw_gold_id": "medqa-text-medqa-train-7363",
+      "canonical_gold_parent": "medqa:train:train-7363",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-7363",
+        "medqa:train:train-4670",
+        "medqa:train:train-5189",
+        "medqa:train:train-31",
+        "medqa:test:test-740"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-7363:chunk:0",
+        "medqa:train:train-4670:chunk:0",
+        "medqa:train:train-5189:chunk:0",
+        "medqa:train:train-31:chunk:0",
+        "medqa:test:test-740:chunk:0"
+      ],
+      "chunk_tokens": 95.6,
+      "doc_tokens": 95.6
+    },
+    {
+      "query": "A 28-year-old woman comes to the physician because of a 4-day history of lower abdominal pain and pain with urination. F",
+      "raw_gold_id": "medqa-text-medqa-train-7617",
+      "canonical_gold_parent": "medqa:train:train-7617",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-7617",
+        "medqa:train:train-3062",
+        "medqa:train:train-863",
+        "medqa:train:train-924",
+        "medqa:train:train-7659"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-7617:chunk:0",
+        "medqa:train:train-3062:chunk:0",
+        "medqa:train:train-863:chunk:0",
+        "medqa:train:train-924:chunk:0",
+        "medqa:train:train-7659:chunk:0"
+      ],
+      "chunk_tokens": 130.4,
+      "doc_tokens": 130.4
+    },
+    {
+      "query": "A 6-month-old boy is referred to a geneticist after he is found to have persistent hypotonia and failure to thrive. He h",
+      "raw_gold_id": "medqa-text-medqa-train-7871",
+      "canonical_gold_parent": "medqa:train:train-7871",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-7871",
+        "medqa:train:train-7011",
+        "medqa:train:train-1276",
+        "medqa:train:train-6961",
+        "medqa:test:test-1143"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-7871:chunk:0",
+        "medqa:train:train-7011:chunk:0",
+        "medqa:train:train-1276:chunk:0",
+        "medqa:train:train-6961:chunk:0",
+        "medqa:test:test-1143:chunk:0"
+      ],
+      "chunk_tokens": 92.2,
+      "doc_tokens": 92.2
+    },
+    {
+      "query": "A 29-year-old woman comes to the emergency room with a 4-day history of fever and worsening cough. She describes bringin",
+      "raw_gold_id": "medqa-text-medqa-train-8125",
+      "canonical_gold_parent": "medqa:train:train-8125",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-8125",
+        "medqa:train:train-4409",
+        "medqa:train:train-1148",
+        "medqa:train:train-4134",
+        "medqa:train:train-201"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-8125:chunk:0",
+        "medqa:train:train-4409:chunk:0",
+        "medqa:train:train-1148:chunk:0",
+        "medqa:train:train-4134:chunk:0",
+        "medqa:train:train-201:chunk:0"
+      ],
+      "chunk_tokens": 143.4,
+      "doc_tokens": 143.4
+    },
+    {
+      "query": "A 37‐year‐old woman presents with a severe, deep, sharp pain in her right hand and forearm. A week before she presented ",
+      "raw_gold_id": "medqa-text-medqa-train-8379",
+      "canonical_gold_parent": "medqa:train:train-8379",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-8379",
+        "medqa:train:train-4339",
+        "medqa:train:train-8118",
+        "medqa:train:train-6639",
+        "medqa:train:train-4171"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-8379:chunk:0",
+        "medqa:train:train-4339:chunk:0",
+        "medqa:train:train-8118:chunk:0",
+        "medqa:train:train-6639:chunk:0",
+        "medqa:train:train-4171:chunk:0"
+      ],
+      "chunk_tokens": 119.2,
+      "doc_tokens": 119.2
+    },
+    {
+      "query": "A 26-year-old primigravid woman at 25 weeks' gestation comes to the physician for a prenatal visit. She has no history o",
+      "raw_gold_id": "medqa-text-medqa-train-8633",
+      "canonical_gold_parent": "medqa:train:train-8633",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-8633",
+        "medqa:train:train-3037",
+        "medqa:train:train-5446",
+        "medqa:train:train-4064",
+        "medqa:train:train-9046"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-8633:chunk:0",
+        "medqa:train:train-3037:chunk:0",
+        "medqa:train:train-5446:chunk:0",
+        "medqa:train:train-4064:chunk:0",
+        "medqa:train:train-9046:chunk:0"
+      ],
+      "chunk_tokens": 94.6,
+      "doc_tokens": 94.6
+    },
+    {
+      "query": "A 49-year-old man presents to the emergency department with abdominal discomfort, fever, and decreased urination. He has",
+      "raw_gold_id": "medqa-text-medqa-train-8887",
+      "canonical_gold_parent": "medqa:train:train-8887",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-8887",
+        "medqa:train:train-4660",
+        "medqa:test:test-562",
+        "medqa:train:train-4100",
+        "medqa:train:train-4362"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-8887:chunk:0",
+        "medqa:train:train-4660:chunk:0",
+        "medqa:test:test-562:chunk:0",
+        "medqa:train:train-4100:chunk:0",
+        "medqa:train:train-4362:chunk:0"
+      ],
+      "chunk_tokens": 140.6,
+      "doc_tokens": 140.6
+    },
+    {
+      "query": "A 59-year-old man presents to the emergency department with a 6 day history of persistent fevers. In addition, he has no",
+      "raw_gold_id": "medqa-text-medqa-train-9141",
+      "canonical_gold_parent": "medqa:train:train-9141",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-9141",
+        "medqa:train:train-1137",
+        "medqa:train:train-7110",
+        "medqa:train:train-2711",
+        "medqa:train:train-9464"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-9141:chunk:0",
+        "medqa:train:train-1137:chunk:0",
+        "medqa:train:train-7110:chunk:0",
+        "medqa:train:train-2711:chunk:0",
+        "medqa:train:train-9464:chunk:0"
+      ],
+      "chunk_tokens": 126.4,
+      "doc_tokens": 126.4
+    },
+    {
+      "query": "A 22-year-old woman presents to the physician due to lightheadedness. Earlier in the day, she had her first job intervie",
+      "raw_gold_id": "medqa-text-medqa-train-9395",
+      "canonical_gold_parent": "medqa:train:train-9395",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-9395",
+        "medqa:test:test-554",
+        "medqa:train:train-3479",
+        "medqa:train:train-8979",
+        "medqa:train:train-6601"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-9395:chunk:0",
+        "medqa:test:test-554:chunk:0",
+        "medqa:train:train-3479:chunk:0",
+        "medqa:train:train-8979:chunk:0",
+        "medqa:train:train-6601:chunk:0"
+      ],
+      "chunk_tokens": 138.0,
+      "doc_tokens": 138.0
+    },
+    {
+      "query": "A 24-year-old woman presents to the emergency department when she was found yelling and screaming outside a bowling alle",
+      "raw_gold_id": "medqa-text-medqa-train-9649",
+      "canonical_gold_parent": "medqa:train:train-9649",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-9649",
+        "medqa:validation:validation-654",
+        "medqa:train:train-7573",
+        "medqa:train:train-5716",
+        "medqa:train:train-1946"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-9649:chunk:0",
+        "medqa:validation:validation-654:chunk:0",
+        "medqa:train:train-7573:chunk:0",
+        "medqa:train:train-5716:chunk:0",
+        "medqa:train:train-1946:chunk:0"
+      ],
+      "chunk_tokens": 170.2,
+      "doc_tokens": 170.2
+    },
+    {
+      "query": "A previously healthy 35-year-old woman comes to the physician because of palpitations and anxiety for the past 2 months.",
+      "raw_gold_id": "medqa-text-medqa-train-9903",
+      "canonical_gold_parent": "medqa:train:train-9903",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-1973",
+        "medqa:train:train-9903",
+        "medqa:train:train-1509",
+        "medqa:train:train-6058",
+        "medqa:train:train-1235"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-1973:chunk:0",
+        "medqa:train:train-9903:chunk:0",
+        "medqa:train:train-1509:chunk:0",
+        "medqa:train:train-6058:chunk:0",
+        "medqa:train:train-1235:chunk:0"
+      ],
+      "chunk_tokens": 86.6,
+      "doc_tokens": 86.6
+    },
+    {
+      "query": "A previously healthy 8-year-old boy is brought to the physician because of increasing visual loss and deterioration of h",
+      "raw_gold_id": "medqa-text-medqa-train-10157",
+      "canonical_gold_parent": "medqa:train:train-10157",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:train:train-10157",
+        "medqa:validation:validation-905",
+        "medqa:train:train-1866",
+        "medqa:train:train-2664",
+        "medqa:train:train-8331"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:train:train-10157:chunk:0",
+        "medqa:validation:validation-905:chunk:0",
+        "medqa:train:train-1866:chunk:0",
+        "medqa:train:train-2664:chunk:0",
+        "medqa:train:train-8331:chunk:0"
+      ],
+      "chunk_tokens": 138.4,
+      "doc_tokens": 138.4
+    },
+    {
+      "query": "A 47-year-old man is brought to the emergency department 1 hour after his neighbor found him collapsed on his front porc",
+      "raw_gold_id": "medqa-text-medqa-validation-233",
+      "canonical_gold_parent": "medqa:validation:validation-233",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:validation:validation-233",
+        "medqa:train:train-6745",
+        "medqa:train:train-3956",
+        "medqa:validation:validation-467",
+        "medqa:train:train-5315"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:validation:validation-233:chunk:0",
+        "medqa:train:train-6745:chunk:0",
+        "medqa:train:train-3956:chunk:0",
+        "medqa:validation:validation-467:chunk:0",
+        "medqa:train:train-5315:chunk:0"
+      ],
+      "chunk_tokens": 163.6,
+      "doc_tokens": 163.6
+    },
+    {
+      "query": "A 50-year-old man is evaluated for a 2-year history of intermittent, nonproductive, chronic cough, as well as mild dyspn",
+      "raw_gold_id": "medqa-text-medqa-validation-487",
+      "canonical_gold_parent": "medqa:validation:validation-487",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:validation:validation-487",
+        "medqa:train:train-5973",
+        "medqa:train:train-627",
+        "medqa:validation:validation-422",
+        "medqa:train:train-1125"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:validation:validation-487:chunk:0",
+        "medqa:train:train-5973:chunk:0",
+        "medqa:train:train-627:chunk:0",
+        "medqa:validation:validation-422:chunk:0",
+        "medqa:train:train-1125:chunk:0"
+      ],
+      "chunk_tokens": 135.0,
+      "doc_tokens": 135.0
+    },
+    {
+      "query": "A 48-year-old man is brought to the physician by his wife because he has become increasingly restless and anxious. His w",
+      "raw_gold_id": "medqa-text-medqa-validation-741",
+      "canonical_gold_parent": "medqa:validation:validation-741",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:validation:validation-741",
+        "medqa:train:train-7600",
+        "medqa:test:test-896",
+        "medqa:train:train-1409",
+        "medqa:train:train-3401"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:validation:validation-741:chunk:0",
+        "medqa:train:train-7600:chunk:0",
+        "medqa:test:test-896:chunk:0",
+        "medqa:train:train-1409:chunk:0",
+        "medqa:train:train-3401:chunk:0"
+      ],
+      "chunk_tokens": 142.6,
+      "doc_tokens": 142.6
+    },
+    {
+      "query": "A 26-month-old boy is presented to the outpatient clinic by his parents complaining of a productive cough for the last 5",
+      "raw_gold_id": "medqa-text-medqa-validation-995",
+      "canonical_gold_parent": "medqa:validation:validation-995",
+      "gold_exists_in_corpus": true,
+      "chunk_hit": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_parents_top5": [
+        "medqa:validation:validation-995",
+        "medqa:train:train-1821",
+        "medqa:train:train-1982",
+        "medqa:train:train-538",
+        "medqa:train:train-3489"
+      ],
+      "retrieved_chunks_top5": [
+        "medqa:validation:validation-995:chunk:0",
+        "medqa:train:train-1821:chunk:0",
+        "medqa:train:train-1982:chunk:0",
+        "medqa:train:train-538:chunk:0",
+        "medqa:train:train-3489:chunk:0"
+      ],
+      "chunk_tokens": 166.0,
+      "doc_tokens": 166.0
+    }
+  ]
+}

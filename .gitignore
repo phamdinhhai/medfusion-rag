@@ -1,68 +1,92 @@
-# Python
+# Python bytecode and caches
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
-*.so
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
 
-# Virtual envs
+# Virtual environments
 .venv/
 venv/
 env/
+ENV/
 
-# Env secrets
+# Environment variables and credentials
 .env
-.env.local
+.env.*
+!.env.example
+*.pem
+*.key
+kaggle.json
+**/kaggle.json
 
-# Testing
-.pytest_cache/
-.coverage
-htmlcov/
-
-# Build
+# Packaging and build outputs
 *.egg-info/
 dist/
 build/
 
-# IDE
-.vscode/settings.json
-.idea/
-
-# Data (large files — manage separately)
+# Local datasets (download separately)
 data/
 !data/.gitkeep
+
+# Generated corpus, embeddings, indexes, and vector stores
+pipeline_output/
 qdrant_storage/
-
-# External/reference repositories (too large/noisy for project repo)
-src/support_repo/
-
-# Papers / large binaries
-*.pdf
-*.zip
-*.tar
-*.tar.gz
-*.7z
-
-# Model cache / generated indexes
+faiss_index/
+indexes/
+embeddings/
+checkpoints/
+*.faiss
+*.index
 *.joblib
 *.pkl
+*.npy
+*.npz
 *.pt
 *.pth
+*.ckpt
 *.safetensors
 *.bin
 
-# Outputs
+# Generated runtime output
+logs/
 outputs/
+*.log
 
-# Demo generated files
+# Large archives and documents
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.pdf
+
+# Generated demo assets
+src/app/.streamlit/secrets.toml
 demo/demo_data.json
 demo/index.html
 
-# Misc
+# External/reference repositories
+src/support_repo/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE and OS metadata
+.vscode/
+.idea/
 Thumbs.db
 .DS_Store
-*.bak
+Desktop.ini
 
-# Kaggle credentials
-kaggle.json
-docs/**/kaggle.json
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*

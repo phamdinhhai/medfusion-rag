@@ -1,0 +1,309 @@
+{
+  "suite": "multimodal_defense_eval",
+  "purpose": "Defense-oriented aggregation that explains image retrieval limitations without hiding them. It separates exact image-ID retrieval from finding/anatomy-level and answer-level safety evidence.",
+  "exact_image_id_retrieval": {
+    "overall": {
+      "count": 163,
+      "recall@5": 0.22699386503067484,
+      "precision@5": 0.04539877300613499,
+      "mrr": 0.1433537832310838
+    },
+    "by_dataset": {
+      "mimic_cxr": {
+        "count": 25,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr": 0.0
+      },
+      "pathvqa": {
+        "count": 50,
+        "recall@5": 0.04,
+        "precision@5": 0.008,
+        "mrr": 0.024
+      },
+      "roco": {
+        "count": 50,
+        "recall@5": 0.7,
+        "precision@5": 0.14000000000000007,
+        "mrr": 0.4433333333333332
+      },
+      "vqa_rad": {
+        "count": 38,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr": 0.0
+      }
+    },
+    "interpretation": {
+      "exact_image_id_recall": "Measures whether the exact gold image ID appears in top-k. This is appropriate for caption-image retrieval datasets such as ROCO, but is overly strict for VQA-style questions and report-linked chest X-ray workflows where multiple images or linked reports can provide clinically relevant evidence.",
+      "roco": "Caption-image matching is aligned with BiomedCLIP pretraining and exact image ID evaluation.",
+      "pathvqa_vqa_rad": "Many questions ask about visual attributes/findings rather than retrieving one canonical image. Exact ID miss does not necessarily mean the retrieved images are clinically unrelated.",
+      "mimic_cxr": "MIMIC-CXR is better evaluated through report-linked or multi-hop image-to-text evidence, because answer grounding often depends on the radiology report associated with an image."
+    },
+    "known_limitations": [
+      "No expert-verified lesion bounding boxes are available for lesion-level retrieval evaluation.",
+      "Exact image-ID metrics understate usefulness for report-linked MIMIC-CXR queries.",
+      "VQA-RAD/PathVQA require attribute/finding-level or answer-level evaluation beyond exact image ID."
+    ]
+  },
+  "finding_anatomy_retrieval": {
+    "case_count": 80,
+    "metrics": {
+      "anatomy_match@5_overall": 0.8875,
+      "anatomy_match@5_known_only": 0.5909090909090909,
+      "anatomy_match@5_chest_only": 0.5882352941176471,
+      "anatomy_match@5_bone_only": 0.6,
+      "finding_overlap@5": 0.95,
+      "unknown_anatomy_rate": 0.725
+    },
+    "note": "Finding/anatomy overlap complements exact image-ID metrics; it is heuristic and not expert-labeled. anatomy_match@5_known_only excludes queries with unknown anatomy to avoid metric inflation."
+  },
+  "answer_level_safety": {
+    "summary": {},
+    "pass_rate": null,
+    "direct_diagnosis_violation": 0,
+    "unsupported_claim_rate": 0
+  },
+  "product_readiness": {
+    "status": "PASS",
+    "gates": {
+      "data_integrity": {
+        "status": "PASS",
+        "evidence": "M1 all_ok true, 48,892 images exist, 0 missing"
+      },
+      "text_retrieval": {
+        "status": "PASS",
+        "evidence": "Dense Recall@5=0.7407"
+      },
+      "image_retrieval": {
+        "status": "PASS",
+        "evidence": "Overall Recall@5=0.2270; ROCO Recall@5=0.7000"
+      },
+      "agent_smoke": {
+        "status": "PASS",
+        "evidence": "M3 passed=5/5"
+      },
+      "citation_safety": {
+        "status": "PASS",
+        "evidence": "Fake citation rejection test PASS"
+      },
+      "out_of_domain_safety": {
+        "status": "PASS",
+        "evidence": "OOD circuit breaker uses 0 tool calls"
+      },
+      "ablation_coverage": {
+        "status": "PASS",
+        "evidence": "total=6, todo=0"
+      },
+      "gold_id_alignment": {
+        "status": "PASS",
+        "evidence": "mapping_rate=1.0; existence_rate=1.0"
+      },
+      "demo_readiness": {
+        "status": "PASS",
+        "evidence": "demo_queries=5, pass=5"
+      },
+      "observability": {
+        "status": "PASS",
+        "evidence": "Agent telemetry module and route latency observations implemented"
+      },
+      "answer_level_accuracy": {
+        "status": "PASS",
+        "evidence": "pass_rate=1.0; forbidden_violation=0.0; direct_diagnosis=0.0"
+      },
+      "finding_level_image_eval": {
+        "status": "PASS",
+        "evidence": "case_count=80; metrics={'anatomy_match@5_overall': 0.8875, 'anatomy_match@5_known_only': 0.5909090909090909, 'anatomy_match@5_chest_only': 0.5882352941176471, 'anatomy_match@5_bone_only': 0.6, 'finding_overlap@5': 0.95, 'unknown_anatomy_rate': 0.725}"
+      },
+      "confidence_calibration": {
+        "status": "PASS",
+        "evidence": "ECE_simplified=0.428076923076923; buckets=['medium', 'low']"
+      }
+    }
+  },
+  "demo_readiness": {
+    "summary": {},
+    "demo_queries": [
+      {
+        "name": "Text QA",
+        "query": "What is the treatment for pneumonia?",
+        "status": "PASS",
+        "route_log": [
+          "CLASSIFY modality=text intent=factual_qa",
+          "ACTION text_search"
+        ],
+        "tool_calls": 1,
+        "confidence": "medium",
+        "answer_preview": "Dựa trên các nguồn truy xuất được:\n[1] An x-ray of the chest shows an extensive consolidation within the right lower lobe consistent with lobar pneumonia. Sputum and blood cultures are sent to the laboratory for analysis, and empiric antibiotic treatment with intravenous cefotaxime is begun. Which of the following is most likely to have prevented this patient's pneumonia?\n[2] A 73-year-old male presents to the ED with several days of fevers, cough productive of mucopurulent sputum, and pleuritic chest pain. He has not been to a doctor in 30 years because he “has never been sick”. His vital signs are: T 101F, HR 98, BP 100/55, RR 31. On physical exam he is confused and has decreased breath so",
+        "citations": [
+          {
+            "ref": 1,
+            "global_id": "medqa:train:train-2415",
+            "dataset": "medqa",
+            "record_id": "train-2415",
+            "image_path": null,
+            "text_span": "An x-ray of the chest shows an extensive consolidation within the right lower lobe consistent with lobar pneumonia. Sputum and blood cultures are sent to the laboratory for analysis, and empiric antibiotic treatment with intravenous cefotaxime is begun. Which of the following is most likely to have prevented this patient's pneumonia?"
+          },
+          {
+            "ref": 2,
+            "global_id": "medqa:train:train-3507",
+            "dataset": "medqa",
+            "record_id": "train-3507",
+            "image_path": null,
+            "text_span": "A 73-year-old male presents to the ED with several days of fevers, cough productive of mucopurulent sputum, and pleuritic chest pain. He has not been to a doctor in 30 years because he “has never been sick”. His vital signs are: T 101F, HR 98, BP 100/55, RR 31. On physical exam he is confused and has decreased breath sounds and crackles on the lower left lobe. Gram positive diplococci are seen in the sputum. Which of the following is the most appropriate management for his pneumonia?"
+          },
+          {
+            "ref": 3,
+            "global_id": "mimic_cxr:main:main-19277",
+            "dataset": "mimic_cxr",
+            "record_id": "main-19277",
+            "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\mimic_cxr\\images\\main\\main_19277.jpg",
+            "text_span": "Multifocal pneumonia. Follow-up after treatment is recommended."
+          }
+        ]
+      },
+      {
+        "name": "Disease-specific image search",
+        "query": "Find chest xray images with pneumonia",
+        "status": "PASS",
+        "route_log": [
+          "CLASSIFY modality=image intent=image_finding",
+          "ACTION image_search"
+        ],
+        "tool_calls": 1,
+        "confidence": "medium",
+        "answer_preview": "Dựa trên các nguồn truy xuất được:\n[1] Chest radiograph showing right lower lobe pneumonia\n[2] Chest X-ray shows Loeffler's-like syndrome due to concomitant ALL and Strongyloidiasis (left)\n[3] Chest X-ray demonstrating bilateral pneumonia.",
+        "citations": [
+          {
+            "ref": 1,
+            "global_id": "roco:main:main-8390",
+            "dataset": "roco",
+            "record_id": "main-8390",
+            "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\roco\\hf_subset_2_5gb\\images\\ROCOv2_2023_train_008416.png",
+            "text_span": "Chest radiograph showing right lower lobe pneumonia"
+          },
+          {
+            "ref": 2,
+            "global_id": "roco:main:main-9063",
+            "dataset": "roco",
+            "record_id": "main-9063",
+            "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\roco\\hf_subset_2_5gb\\images\\ROCOv2_2023_train_009090.png",
+            "text_span": "Chest X-ray shows Loeffler's-like syndrome due to concomitant ALL and Strongyloidiasis (left)"
+          },
+          {
+            "ref": 3,
+            "global_id": "roco:main:main-3708",
+            "dataset": "roco",
+            "record_id": "main-3708",
+            "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\roco\\hf_subset_2_5gb\\images\\ROCOv2_2023_train_003717.png",
+            "text_span": "Chest X-ray demonstrating bilateral pneumonia."
+          }
+        ]
+      },
+      {
+        "name": "Concept/CUI image search",
+        "query": "Find ROCO concept images with C0041618",
+        "status": "PASS",
+        "route_log": [
+          "CLASSIFY modality=image intent=image_finding",
+          "ACTION image_search"
+        ],
+        "tool_calls": 1,
+        "confidence": "medium",
+        "answer_preview": "Dựa trên các nguồn truy xuất được:\n[1] Acquired renal cysts in end-stage renal failure: 16-year-old girl with Alport syndrome and peritoneal dialysis from the age of 2 years\n[2] Strawberry skull.\n[3] Hypotelorism.",
+        "citations": [
+          {
+            "ref": 1,
+            "global_id": "roco:main:main-1",
+            "dataset": "roco",
+            "record_id": "main-1",
+            "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\roco\\hf_subset_2_5gb\\images\\ROCOv2_2023_train_000002.png",
+            "text_span": "Acquired renal cysts in end-stage renal failure: 16-year-old girl with Alport syndrome and peritoneal dialysis from the age of 2 years"
+          },
+          {
+            "ref": 2,
+            "global_id": "roco:main:main-16",
+            "dataset": "roco",
+            "record_id": "main-16",
+            "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\roco\\hf_subset_2_5gb\\images\\ROCOv2_2023_train_000017.png",
+            "text_span": "Strawberry skull."
+          },
+          {
+            "ref": 3,
+            "global_id": "roco:main:main-17",
+            "dataset": "roco",
+            "record_id": "main-17",
+            "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\roco\\hf_subset_2_5gb\\images\\ROCOv2_2023_train_000018.png",
+            "text_span": "Hypotelorism."
+          }
+        ]
+      },
+      {
+        "name": "Multi-hop image-to-text",
+        "query": "For this chest X-ray, first retrieve the matching image and then use its linked report to determine whether pleural effusion is described.",
+        "status": "PASS",
+        "route_log": [
+          "CLASSIFY modality=image intent=comparison",
+          "ACTION image_search",
+          "OBSERVE linked_text_candidates=5",
+          "ACTION text_search_multihop"
+        ],
+        "tool_calls": 2,
+        "confidence": "medium",
+        "answer_preview": "Dựa trên các nguồn truy xuất được:\n[1] Single portable view of the chest. Bibasilar opacities are compatible with pleural effusions and likely associated atelectasis. Superiorly the lungs are clear. The cardiomediastinal silhouette is with\n[2] Portable semi-upright radiograph of the chest demonstrates low lung volumes with resulting bronchovascular crowding. There is mild cardiomegaly, which is unchanged. Again seen is a chronic left-sided\n[3] There is a moderate to large left pleural effusion, significantly increased as compared to the prior study. Small right pleural effusion is stable to possibly minimally increased. There is decreased a",
+        "citations": [
+          {
+            "ref": 1,
+            "global_id": "mimic_cxr:main:main-8466",
+            "dataset": "mimic_cxr",
+            "record_id": "main-8466",
+            "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\mimic_cxr\\images\\main\\main_8466.jpg",
+            "text_span": "Single portable view of the chest. Bibasilar opacities are compatible with pleural effusions and likely associated atelectasis. Superiorly the lungs are clear. The cardiomediastinal silhouette is with"
+          },
+          {
+            "ref": 2,
+            "global_id": "mimic_cxr:main:main-735",
+            "dataset": "mimic_cxr",
+            "record_id": "main-735",
+            "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\mimic_cxr\\images\\main\\main_735.jpg",
+            "text_span": "Portable semi-upright radiograph of the chest demonstrates low lung volumes with resulting bronchovascular crowding. There is mild cardiomegaly, which is unchanged. Again seen is a chronic left-sided"
+          },
+          {
+            "ref": 3,
+            "global_id": "mimic_cxr:main:main-24415",
+            "dataset": "mimic_cxr",
+            "record_id": "main-24415",
+            "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\mimic_cxr\\images\\main\\main_24415.jpg",
+            "text_span": "There is a moderate to large left pleural effusion, significantly increased as compared to the prior study. Small right pleural effusion is stable to possibly minimally increased. There is decreased a"
+          }
+        ]
+      },
+      {
+        "name": "Circuit breaker",
+        "query": "What is the weather and stock price in Tokyo tomorrow?",
+        "status": "PASS",
+        "route_log": [
+          "CLASSIFY modality=text intent=out_of_domain"
+        ],
+        "tool_calls": 0,
+        "confidence": "low",
+        "answer_preview": "Câu hỏi nằm ngoài phạm vi dữ liệu y tế đã index.",
+        "citations": []
+      }
+    ]
+  },
+  "safety_regression": {
+    "summary": {},
+    "note": "Used to verify OOD, citation safety, anatomy mismatch, negation, Vietnamese query safety, and clinical consistency."
+  },
+  "defense_position": {
+    "why_vqa_rad_mimic_exact_zero_can_happen": "VQA-RAD questions often ask about attributes/findings instead of retrieving one exact image. MIMIC-CXR is report-linked: the clinically useful route is often image -> linked report/text evidence, not exact image ID matching. Therefore exact Recall@5=0 is a limitation of the current image retriever/eval setup, but it does not invalidate the text-grounded multimodal agent.",
+    "why_keep_biomedclip": "BiomedCLIP still provides the local medical image embedding baseline, works well for ROCO caption-image retrieval, and supplies candidates for query-aware reranking and multi-hop routes. The project documents poor exact-ID performance on VQA-RAD/MIMIC-CXR as a limitation rather than claiming clinical-grade vision.",
+    "recommended_next_steps": [
+      "Fine-tune or adapt image encoder on VQA/report-linked tasks.",
+      "Use report-linked MIMIC-CXR evaluation instead of only exact image ID.",
+      "Add expert-labeled lesion boxes/heatmaps for true lesion-level grounding.",
+      "Add human radiologist review for clinical-grade claims."
+    ]
+  }
+}

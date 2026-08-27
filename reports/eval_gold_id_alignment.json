@@ -1,0 +1,45 @@
+{
+  "total_gold_ids": 360,
+  "mapped_gold_ids": 360,
+  "existing_in_corpus": 360,
+  "missing_in_corpus": 0,
+  "mapping_rate": 1.0,
+  "existence_rate": 1.0,
+  "by_dataset": {
+    "medqa": {
+      "total": 50,
+      "mapped": 50,
+      "exists": 50
+    },
+    "bioasq": {
+      "total": 50,
+      "mapped": 50,
+      "exists": 50
+    },
+    "vqa_rad": {
+      "total": 75,
+      "mapped": 75,
+      "exists": 75
+    },
+    "roco": {
+      "total": 50,
+      "mapped": 50,
+      "exists": 50
+    },
+    "mimic_cxr": {
+      "total": 85,
+      "mapped": 85,
+      "exists": 85
+    },
+    "pathvqa": {
+      "total": 50,
+      "mapped": 50,
+      "exists": 50
+    }
+  },
+  "missing_examples": [],
+  "source_eval_file": "D:\\Documents\\Project\\KS_Project_2\\eval_data\\eval_cases_v2_full.json",
+  "output_eval_file": "D:\\Documents\\Project\\KS_Project_2\\eval_data\\eval_cases_v2_aligned.json",
+  "corpus_path": "D:\\Documents\\Project\\KS_Project_2\\pipeline_output\\unified_corpus.jsonl",
+  "total_eval_cases": 360
+}

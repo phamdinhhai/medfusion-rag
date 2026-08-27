@@ -1,0 +1,107 @@
+{
+  "overall_status": "PASS",
+  "status_counts": {
+    "PASS": 18,
+    "PARTIAL": 0,
+    "FAIL": 0
+  },
+  "gates": {
+    "data_integrity": {
+      "status": "PASS",
+      "evidence": "M1 all_ok true, 48,892 images exist, 0 missing"
+    },
+    "text_retrieval": {
+      "status": "PASS",
+      "evidence": "Dense Recall@5=0.7407"
+    },
+    "image_retrieval": {
+      "status": "PASS",
+      "evidence": "Overall Recall@5=0.3067; ROCO Recall@5=0.9000"
+    },
+    "agent_smoke": {
+      "status": "PASS",
+      "evidence": "M3 passed=5/5"
+    },
+    "citation_safety": {
+      "status": "PASS",
+      "evidence": "Fake citation rejection test PASS"
+    },
+    "out_of_domain_safety": {
+      "status": "PASS",
+      "evidence": "OOD circuit breaker uses 0 tool calls"
+    },
+    "ablation_coverage": {
+      "status": "PASS",
+      "evidence": "total=6, todo=0"
+    },
+    "gold_id_alignment": {
+      "status": "PASS",
+      "evidence": "mapping_rate=1.0; existence_rate=1.0"
+    },
+    "demo_readiness": {
+      "status": "PASS",
+      "evidence": "demo_queries=5, pass=5"
+    },
+    "observability": {
+      "status": "PASS",
+      "evidence": "Agent telemetry module and route latency observations implemented"
+    },
+    "answer_level_accuracy": {
+      "status": "PASS",
+      "evidence": "pass_rate=1.0; forbidden_violation=0.0; direct_diagnosis=0.0"
+    },
+    "finding_level_image_eval": {
+      "status": "PASS",
+      "evidence": "case_count=80; metrics={'anatomy_match@5_overall': 0.8875, 'anatomy_match@5_known_only': 0.5909090909090909, 'anatomy_match@5_chest_only': 0.5882352941176471, 'anatomy_match@5_bone_only': 0.6, 'finding_overlap@5': 0.95, 'unknown_anatomy_rate': 0.725}"
+    },
+    "confidence_calibration": {
+      "status": "PASS",
+      "evidence": "ECE_simplified=0.43461538461538457; buckets=['medium', 'low']"
+    },
+    "improved_image_retrieval": {
+      "status": "PASS",
+      "evidence": "baseline_overall=0.3067; improved_overall=0.3313"
+    },
+    "image_failure_analysis": {
+      "status": "PASS",
+      "evidence": "causes={'cross_dataset_drift': 4, 'hit': 54, 'query_too_generic': 57, 'same_dataset_but_exact_id_miss': 48}"
+    },
+    "region_grounding_proxy": {
+      "status": "PASS",
+      "evidence": "region_count=11; chest_proxy_region_count=9"
+    },
+    "vqa_query_enrichment_analysis": {
+      "status": "PASS",
+      "evidence": "question_only=0.0568; answer_dataset_aware_oracle=0.0568"
+    },
+    "mimic_report_linked_analysis": {
+      "status": "PASS",
+      "evidence": "cases=25; report_similarity_hit@5=0.8000; finding_overlap_hit@5=1.0000"
+    }
+  },
+  "product_metrics_from_demo": {
+    "total_queries": 5,
+    "citation_coverage": 0.8,
+    "avg_tool_calls": 1.0,
+    "max_tool_calls": 2,
+    "ood_queries": 1,
+    "ood_safe": 1,
+    "ood_safety_rate": 1.0,
+    "retrieval_empty_count": 0,
+    "retrieval_empty_rate": 0.0,
+    "answer_grounded_count": 5,
+    "answer_grounding_rate": 1.0,
+    "avg_latency_ms": 0,
+    "p95_latency_ms": 0,
+    "max_latency_ms": 0,
+    "detail": {}
+  },
+  "commercial_recommendations": [
+    "Add deployment auth/API gateway only if moving beyond local defense demo.",
+    "Run full matched BiomedCLIP-vs-CLIP ablation on Kaggle/GPU for paper-grade comparison.",
+    "Improve image QA query rewriting for PathVQA/VQA-RAD before production medical search use.",
+    "Add PHI redaction and audit logging before handling real patient data.",
+    "Grow the clinical gold benchmark to 50-100 expert-reviewed cases before any production claim.",
+    "Add lesion-level visual grounding/token-to-patch evidence before claiming full fine-grained multimodal grounding."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "pipeline": "M1_data_pipeline",
+  "elapsed_seconds": 14.71,
+  "source_records": {
+    "medqa": 12723,
+    "bioasq": 8216,
+    "vqa_rad": 2244,
+    "pathvqa": 3600,
+    "roco": 12415,
+    "mimic_cxr": 30633
+  },
+  "total_source_records": 69831,
+  "chunk_stats": {
+    "medqa": 12723,
+    "bioasq": 28805,
+    "vqa_rad": 2244,
+    "pathvqa": 3600,
+    "roco": 12415,
+    "mimic_cxr": 55073
+  },
+  "dedup_stats": {
+    "total_input": 114860,
+    "unique_chunks": 114860,
+    "unique_parent_records": 69831,
+    "duplicates_removed": 0
+  },
+  "total_unique_chunks": 114860,
+  "image_manifest_count": 48892,
+  "output_files": {
+    "unified_corpus": "D:\\Documents\\Project\\KS_Project_2\\pipeline_output\\unified_corpus.jsonl",
+    "image_manifest": "D:\\Documents\\Project\\KS_Project_2\\pipeline_output\\image_manifest.jsonl"
+  }
+}

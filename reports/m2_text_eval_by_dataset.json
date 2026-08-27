@@ -1,0 +1,109 @@
+{
+  "pipeline": "M2_text_eval_by_dataset",
+  "elapsed_seconds": 326.4,
+  "eval_cases_total": 162,
+  "methods": {
+    "dense_only": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.7099,
+        "precision_at_5": 0.142,
+        "mrr": 0.6733
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.1,
+          "precision_at_5": 0.02,
+          "mrr": 0.054
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "mrr": 0.92
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.9018
+        }
+      }
+    },
+    "bm25_only": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.7284,
+        "precision_at_5": 0.1457,
+        "mrr": 0.6796
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.12,
+          "precision_at_5": 0.024,
+          "mrr": 0.0363
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 0.98
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 0.9131
+        }
+      }
+    },
+    "hybrid_rrf": {
+      "overall": {
+        "count": 162,
+        "recall_at_5": 0.7222,
+        "precision_at_5": 0.1444,
+        "mrr": 0.6758
+      },
+      "per_dataset": {
+        "bioasq": {
+          "count": 50,
+          "recall_at_5": 0.14,
+          "precision_at_5": 0.028,
+          "mrr": 0.0697
+        },
+        "medqa": {
+          "count": 50,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "mrr": 1.0
+        },
+        "mimic_cxr": {
+          "count": 25,
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "mrr": 0.9
+        },
+        "vqa_rad": {
+          "count": 37,
+          "recall_at_5": 0.973,
+          "precision_at_5": 0.1946,
+          "mrr": 0.9054
+        }
+      }
+    }
+  }
+}

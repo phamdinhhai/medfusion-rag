@@ -1,0 +1,33 @@
+{
+  "pipeline": "M2a_baseline_eval",
+  "elapsed_seconds": 664.2,
+  "eval_cases_total": 162,
+  "results": {
+    "dense_only": {
+      "method": "dense_only",
+      "count": 162,
+      "recall_at_5": 0.7407,
+      "precision_at_5": 0.1481,
+      "mrr": 0.6854
+    },
+    "bm25_only": {
+      "method": "bm25_only",
+      "count": 162,
+      "recall_at_5": 0.7284,
+      "precision_at_5": 0.1457,
+      "mrr": 0.6849
+    },
+    "hybrid_rrf": {
+      "method": "hybrid_rrf",
+      "count": 162,
+      "recall_at_5": 0.7222,
+      "precision_at_5": 0.1444,
+      "mrr": 0.6758
+    }
+  },
+  "thresholds": {
+    "text_dense_recall5_min": 0.5,
+    "text_dense_pass": true,
+    "hybrid_better_than_dense": false
+  }
+}

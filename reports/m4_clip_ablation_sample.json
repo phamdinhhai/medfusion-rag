@@ -1,0 +1,18 @@
+{
+  "ablation": "biomedclip_vs_vanilla_clip_sample",
+  "sample_size": 80,
+  "sample_per_dataset": 20,
+  "datasets": [
+    "mimic_cxr",
+    "pathvqa",
+    "roco",
+    "vqa_rad"
+  ],
+  "status": "DONE_SAMPLE",
+  "model": "openai/clip-vit-base-patch32 via open_clip ViT-B-32",
+  "vanilla_clip_self_caption_recall_at_5": 0.3375,
+  "biomedclip_reference": "Existing BiomedCLIP full image retrieval: Overall Recall@5=0.2270; ROCO Recall@5=0.7000 (reports/m2_image_retrieval_eval.json)",
+  "summary": "Vanilla CLIP sample self-caption Recall@5=0.3375 on 80 images.",
+  "elapsed_seconds": 89.6,
+  "decision": "Use BiomedCLIP as official image baseline; vanilla CLIP sample is recorded for ablation evidence. For paper-grade comparison, run full matched eval on Kaggle."
+}

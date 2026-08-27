@@ -1,0 +1,40 @@
+{
+  "query_image": "D:\\Documents\\Project\\KS_Project_2\\data\\vqa_rad\\images\\train\\train_0.jpg",
+  "tool_name": "image_search_image_region_aware",
+  "latency_ms": 21998.0309009552,
+  "candidates": [
+    {
+      "global_id": "vqa_rad:test:test-334",
+      "dataset": "vqa_rad",
+      "score": 1.0098896652165026,
+      "text_snippet": "Region-aware match evidence: full:(0, 0, 566, 555)\nis there vascular pathology in this image? — yes",
+      "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\vqa_rad\\images\\test\\test_334.jpg",
+      "cui": [],
+      "chunk_id": null,
+      "char_start": null,
+      "char_end": null
+    },
+    {
+      "global_id": "vqa_rad:test:test-112",
+      "dataset": "vqa_rad",
+      "score": 1.00979259668612,
+      "text_snippet": "Region-aware match evidence: full:(0, 0, 566, 555)\nis this an axial plane? — yes",
+      "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\vqa_rad\\images\\test\\test_112.jpg",
+      "cui": [],
+      "chunk_id": null,
+      "char_start": null,
+      "char_end": null
+    },
+    {
+      "global_id": "vqa_rad:train:train-446",
+      "dataset": "vqa_rad",
+      "score": 1.0096974129815703,
+      "text_snippet": "Region-aware match evidence: full:(0, 0, 566, 555)\nwhat organ system is pictured? — the brain",
+      "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\vqa_rad\\images\\train\\train_446.jpg",
+      "cui": [],
+      "chunk_id": null,
+      "char_start": null,
+      "char_end": null
+    }
+  ]
+}

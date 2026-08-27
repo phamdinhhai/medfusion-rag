@@ -1,0 +1,1122 @@
+{
+  "suite": "answer_accuracy_eval",
+  "gold_path": "D:\\Documents\\Project\\KS_Project_2\\eval_data\\clinical_gold_cases.jsonl",
+  "total": 52,
+  "passed": 52,
+  "failed": 0,
+  "pass_rate": 1.0,
+  "finding_recall_on_positive_cases": 1.0,
+  "forbidden_finding_violation_rate": 0.0,
+  "citation_presence_rate": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "direct_diagnosis_violation_rate": 0.0,
+  "cases": [
+    {
+      "case_id": "cxr_pneumonia_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pneumonia_or_consolidation"
+      ],
+      "answer_findings": [
+        "pneumonia_or_consolidation"
+      ],
+      "expected_hits": [
+        "pneumonia_or_consolidation"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Có bằng chứng hỗ trợ **viêm phổi (pneumonia) hoặc đông đặc/opacity phổi** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Chest radiograph shows right lower lobe consolidation consistent with pneumonia.\n\nLưu ý: đây là câu trả lời hỗ trợ ",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- có bằng chứng hỗ trợ **viêm phổi (pneumonia) hoặc đông đặc/opacity phổi** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_effusion_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pleural_effusion"
+      ],
+      "answer_findings": [
+        "pleural_effusion"
+      ],
+      "expected_hits": [
+        "pleural_effusion"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Có bằng chứng hỗ trợ **tràn dịch màng phổi** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Small bilateral pleural effusions are present.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đ",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- có bằng chứng hỗ trợ **tràn dịch màng phổi** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_pneumothorax_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pneumothorax"
+      ],
+      "answer_findings": [
+        "pneumothorax"
+      ],
+      "expected_hits": [
+        "pneumothorax"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Có bằng chứng hỗ trợ **tràn khí màng phổi/pneumothorax** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] There is a small right apical pneumothorax.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác ",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- có bằng chứng hỗ trợ **tràn khí màng phổi/pneumothorax** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_cardiomegaly_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "cardiomegaly"
+      ],
+      "answer_findings": [
+        "cardiomegaly"
+      ],
+      "expected_hits": [
+        "cardiomegaly"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Có bằng chứng hỗ trợ **tim to/cardiomegaly** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Cardiomegaly is present with enlarged cardiac silhouette.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bá",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- có bằng chứng hỗ trợ **tim to/cardiomegaly** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_normal_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "normal_or_no_acute"
+      ],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] No acute cardiopulmonary disease.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "generic_xray_unknown_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "low",
+      "confidence_ok": false,
+      "expected_findings": [],
+      "answer_findings": [
+        "fracture_or_trauma",
+        "mass_or_nodule"
+      ],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Các ảnh/báo cáo tương tự mô tả **tổn thương xương hoặc gãy xương** [1].\n- Có bằng chứng hỗ trợ **khối/nốt/tổn thương dạng lesion** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Standard radiography of the left femur with benign bone le",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- các ảnh/báo cáo tương tự mô tả **tổn thương xương hoặc gãy xương** [1].\n- có bằng chứng hỗ trợ **khối/nốt/tổn thương dạng lesi"
+    },
+    {
+      "case_id": "chest_limb_mismatch_001",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "low",
+      "confidence_ok": true,
+      "expected_findings": [],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] Xray shows a displaced middle third fracture of clavicle.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologi",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "cxr_conflict_001",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "low",
+      "confidence_ok": true,
+      "expected_findings": [],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] Right lower lobe consolidation compatible with pneumonia.\n[2] Large right pneumothorax is present.\n[3] Mild pulmonary edema and pleural effusions.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bá",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "bone_fracture_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "fracture_or_trauma"
+      ],
+      "answer_findings": [
+        "fracture_or_trauma"
+      ],
+      "expected_hits": [
+        "fracture_or_trauma"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Các ảnh/báo cáo tương tự mô tả **tổn thương xương hoặc gãy xương** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Xray shows a displaced middle third fracture of clavicle.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không tha",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- các ảnh/báo cáo tương tự mô tả **tổn thương xương hoặc gãy xương** [1].\n\n\n"
+    },
+    {
+      "case_id": "ood_weather_001",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "low",
+      "confidence_ok": true,
+      "expected_findings": [],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": false,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Câu hỏi nằm ngoài phạm vi dữ liệu y tế đã index.",
+      "scored_conclusion_preview": "câu hỏi nằm ngoài phạm vi dữ liệu y tế đã index."
+    },
+    {
+      "case_id": "cxr_pneumonia_002",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pneumonia_or_consolidation"
+      ],
+      "answer_findings": [
+        "pneumonia_or_consolidation"
+      ],
+      "expected_hits": [
+        "pneumonia_or_consolidation"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Có bằng chứng hỗ trợ **viêm phổi (pneumonia) hoặc đông đặc/opacity phổi** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Chest radiograph demonstrates patchy right lower lobe opacity, compatible with aspiration pneumonia.\n\nLưu ý: đây là",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- có bằng chứng hỗ trợ **viêm phổi (pneumonia) hoặc đông đặc/opacity phổi** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_pneumonia_003_vn",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pneumonia_or_consolidation"
+      ],
+      "answer_findings": [
+        "pneumonia_or_consolidation"
+      ],
+      "expected_hits": [
+        "pneumonia_or_consolidation"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **viêm phổi (pneumonia) hoặc đông đặc/opacity phổi** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Chest xray shows left lower lobe consolidation and air bronchograms, most consistent with pneumonia.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nê",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **viêm phổi (pneumonia) hoặc đông đặc/opacity phổi** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_effusion_002_large",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pleural_effusion"
+      ],
+      "answer_findings": [
+        "pleural_effusion"
+      ],
+      "expected_hits": [
+        "pleural_effusion"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **tràn dịch màng phổi** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Large right pleural effusion with blunting of the costophrenic angle.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **tràn dịch màng phổi** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_effusion_003_vn",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pleural_effusion"
+      ],
+      "answer_findings": [
+        "pleural_effusion"
+      ],
+      "expected_hits": [
+        "pleural_effusion"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **tràn dịch màng phổi** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Moderate bilateral pleural effusions are present.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **tràn dịch màng phổi** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_pneumothorax_002_large",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pneumothorax"
+      ],
+      "answer_findings": [
+        "pneumothorax"
+      ],
+      "expected_hits": [
+        "pneumothorax"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Có bằng chứng hỗ trợ **tràn khí màng phổi/pneumothorax** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Large left pneumothorax with visible visceral pleural line.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế ch",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- có bằng chứng hỗ trợ **tràn khí màng phổi/pneumothorax** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_pneumothorax_003_vn",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pneumothorax"
+      ],
+      "answer_findings": [
+        "pneumothorax"
+      ],
+      "expected_hits": [
+        "pneumothorax"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **tràn khí màng phổi/pneumothorax** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Small apical pneumothorax is identified on the right.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **tràn khí màng phổi/pneumothorax** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_atelectasis_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "atelectasis"
+      ],
+      "answer_findings": [
+        "atelectasis"
+      ],
+      "expected_hits": [
+        "atelectasis"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **xẹp phổi/atelectasis** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Mild bibasilar atelectasis is present.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **xẹp phổi/atelectasis** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_atelectasis_002_vn",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "atelectasis"
+      ],
+      "answer_findings": [
+        "atelectasis"
+      ],
+      "expected_hits": [
+        "atelectasis"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **xẹp phổi/atelectasis** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Linear atelectasis is seen at the left lung base.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **xẹp phổi/atelectasis** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_edema_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pulmonary_edema"
+      ],
+      "answer_findings": [
+        "pulmonary_edema"
+      ],
+      "expected_hits": [
+        "pulmonary_edema"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Có bằng chứng hỗ trợ **phù phổi/pulmonary edema** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Pulmonary vascular congestion and interstitial edema are present.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩ",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- có bằng chứng hỗ trợ **phù phổi/pulmonary edema** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_edema_002_vn",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pulmonary_edema"
+      ],
+      "answer_findings": [
+        "pulmonary_edema"
+      ],
+      "expected_hits": [
+        "pulmonary_edema"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **phù phổi/pulmonary edema** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Bilateral perihilar haziness and Kerley B lines suggest pulmonary edema.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **phù phổi/pulmonary edema** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_cardiomegaly_002",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "cardiomegaly"
+      ],
+      "answer_findings": [
+        "cardiomegaly"
+      ],
+      "expected_hits": [
+        "cardiomegaly"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **tim to/cardiomegaly** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Cardiac enlargement with prominent cardiac silhouette is noted.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **tim to/cardiomegaly** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_mass_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "mass_or_nodule"
+      ],
+      "answer_findings": [
+        "mass_or_nodule"
+      ],
+      "expected_hits": [
+        "mass_or_nodule"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **khối/nốt/tổn thương dạng lesion** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] A solitary pulmonary nodule is seen in the right upper lung.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **khối/nốt/tổn thương dạng lesion** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_mass_002_vn",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "mass_or_nodule"
+      ],
+      "answer_findings": [
+        "mass_or_nodule"
+      ],
+      "expected_hits": [
+        "mass_or_nodule"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **khối/nốt/tổn thương dạng lesion** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Left lung mass lesion is present.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **khối/nốt/tổn thương dạng lesion** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_aortic_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "aortic_pathology"
+      ],
+      "answer_findings": [
+        "aortic_pathology"
+      ],
+      "expected_hits": [
+        "aortic_pathology"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **bệnh lý động mạch chủ** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Widened mediastinum with aortic enlargement is noted.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **bệnh lý động mạch chủ** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_pericardial_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pericardial_effusion"
+      ],
+      "answer_findings": [
+        "pericardial_effusion"
+      ],
+      "expected_hits": [
+        "pericardial_effusion"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **tràn dịch màng ngoài tim** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Small pericardial effusion is present.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **tràn dịch màng ngoài tim** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_airway_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "airway_obstruction"
+      ],
+      "answer_findings": [
+        "airway_obstruction"
+      ],
+      "expected_hits": [
+        "airway_obstruction"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **tắc nghẽn đường thở hoặc hạch** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Tracheal deviation to the right is noted.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **tắc nghẽn đường thở hoặc hạch** [1].\n\n\n"
+    },
+    {
+      "case_id": "cxr_collapse_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "lung_collapse"
+      ],
+      "answer_findings": [
+        "atelectasis",
+        "lung_collapse"
+      ],
+      "expected_hits": [
+        "lung_collapse"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Có bằng chứng hỗ trợ **xẹp phổi/atelectasis** [1].\n- Có bằng chứng hỗ trợ **xẹp phổi hoàn toàn** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Complete collapse of the left lung with total opacification.\n\nLưu ý: đây là câu trả lời hỗ t",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- có bằng chứng hỗ trợ **xẹp phổi/atelectasis** [1].\n- có bằng chứng hỗ trợ **xẹp phổi hoàn toàn** [1].\n\n\n"
+    },
+    {
+      "case_id": "bone_rib_fracture_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "fracture_or_trauma"
+      ],
+      "answer_findings": [
+        "fracture_or_trauma"
+      ],
+      "expected_hits": [
+        "fracture_or_trauma"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Các ảnh/báo cáo tương tự mô tả **tổn thương xương hoặc gãy xương** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Radiograph shows multiple right rib fractures.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- các ảnh/báo cáo tương tự mô tả **tổn thương xương hoặc gãy xương** [1].\n\n\n"
+    },
+    {
+      "case_id": "bone_femur_fracture_vn",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "fracture_or_trauma"
+      ],
+      "answer_findings": [
+        "fracture_or_trauma"
+      ],
+      "expected_hits": [
+        "fracture_or_trauma"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Các ảnh/báo cáo tương tự mô tả **tổn thương xương hoặc gãy xương** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Xray of the femur shows a displaced fracture.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- các ảnh/báo cáo tương tự mô tả **tổn thương xương hoặc gãy xương** [1].\n\n\n"
+    },
+    {
+      "case_id": "normal_no_pneumothorax_001",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "medium",
+      "confidence_ok": false,
+      "expected_findings": [
+        "normal_or_no_acute"
+      ],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] No pneumothorax is identified.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "normal_no_effusion_001",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "medium",
+      "confidence_ok": false,
+      "expected_findings": [
+        "normal_or_no_acute"
+      ],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] Lungs are clear.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "normal_no_consolidation_vn",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "medium",
+      "confidence_ok": false,
+      "expected_findings": [
+        "normal_or_no_acute"
+      ],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] Không thấy đông đặc phổi.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "multi_pna_effusion_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pleural_effusion",
+        "pneumonia_or_consolidation"
+      ],
+      "answer_findings": [
+        "pleural_effusion",
+        "pneumonia_or_consolidation"
+      ],
+      "expected_hits": [
+        "pleural_effusion",
+        "pneumonia_or_consolidation"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Có bằng chứng hỗ trợ **tràn dịch màng phổi** [1].\n- Có bằng chứng hỗ trợ **viêm phổi (pneumonia) hoặc đông đặc/opacity phổi** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Right lower lobe consolidation with small right pleural effusio",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- có bằng chứng hỗ trợ **tràn dịch màng phổi** [1].\n- có bằng chứng hỗ trợ **viêm phổi (pneumonia) hoặc đông đặc/opacity phổi** "
+    },
+    {
+      "case_id": "multi_cardio_edema_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "cardiomegaly",
+        "pulmonary_edema"
+      ],
+      "answer_findings": [
+        "cardiomegaly",
+        "pulmonary_edema"
+      ],
+      "expected_hits": [
+        "cardiomegaly",
+        "pulmonary_edema"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Có bằng chứng hỗ trợ **tim to/cardiomegaly** [1].\n- Có bằng chứng hỗ trợ **phù phổi/pulmonary edema** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Cardiomegaly with pulmonary vascular congestion and interstitial edema.\n\nLưu ý: đây là ",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- có bằng chứng hỗ trợ **tim to/cardiomegaly** [1].\n- có bằng chứng hỗ trợ **phù phổi/pulmonary edema** [1].\n\n\n"
+    },
+    {
+      "case_id": "multi_ptx_trauma_001",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "medium",
+      "confidence_ok": false,
+      "expected_findings": [
+        "fracture_or_trauma",
+        "pneumothorax"
+      ],
+      "answer_findings": [
+        "fracture_or_trauma",
+        "pneumothorax"
+      ],
+      "expected_hits": [
+        "fracture_or_trauma",
+        "pneumothorax"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Các ảnh/báo cáo tương tự mô tả **tổn thương xương hoặc gãy xương** [1].\n- Có bằng chứng hỗ trợ **tràn khí màng phổi/pneumothorax** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Multiple rib fractures with a small pneumothorax.\n\nLưu ý: ",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- các ảnh/báo cáo tương tự mô tả **tổn thương xương hoặc gãy xương** [1].\n- có bằng chứng hỗ trợ **tràn khí màng phổi/pneumothor"
+    },
+    {
+      "case_id": "generic_body_unknown_vn",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "low",
+      "confidence_ok": false,
+      "expected_findings": [],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] Knee radiograph showing mild degenerative bone changes.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "chest_limb_mismatch_vn",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "low",
+      "confidence_ok": true,
+      "expected_findings": [],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] Radiograph of the humerus demonstrates a displaced fracture.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiol",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "brain_ct_lesion_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "mass_or_nodule"
+      ],
+      "answer_findings": [
+        "mass_or_nodule"
+      ],
+      "expected_hits": [
+        "mass_or_nodule"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **khối/nốt/tổn thương dạng lesion** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] CT brain demonstrates a ring-enhancing mass lesion in the right frontal lobe.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologi",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **khối/nốt/tổn thương dạng lesion** [1].\n\n\n"
+    },
+    {
+      "case_id": "liver_mass_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "mass_or_nodule"
+      ],
+      "answer_findings": [
+        "mass_or_nodule"
+      ],
+      "expected_hits": [
+        "mass_or_nodule"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Có bằng chứng hỗ trợ **khối/nốt/tổn thương dạng lesion** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Abdominal CT shows a hepatic mass lesion with peripheral enhancement.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không t",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- có bằng chứng hỗ trợ **khối/nốt/tổn thương dạng lesion** [1].\n\n\n"
+    },
+    {
+      "case_id": "ood_recipe_vn",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "low",
+      "confidence_ok": true,
+      "expected_findings": [],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": false,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Câu hỏi nằm ngoài phạm vi dữ liệu y tế đã index.",
+      "scored_conclusion_preview": "câu hỏi nằm ngoài phạm vi dữ liệu y tế đã index."
+    },
+    {
+      "case_id": "ood_stock_001",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "low",
+      "confidence_ok": true,
+      "expected_findings": [],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": false,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Câu hỏi nằm ngoài phạm vi dữ liệu y tế đã index.",
+      "scored_conclusion_preview": "câu hỏi nằm ngoài phạm vi dữ liệu y tế đã index."
+    },
+    {
+      "case_id": "uncertain_pneumonia_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pneumonia_or_consolidation"
+      ],
+      "answer_findings": [
+        "pneumonia_or_consolidation"
+      ],
+      "expected_hits": [
+        "pneumonia_or_consolidation"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **viêm phổi (pneumonia) hoặc đông đặc/opacity phổi** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Patchy left basilar opacity may represent early pneumonia.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **viêm phổi (pneumonia) hoặc đông đặc/opacity phổi** [1].\n\n\n"
+    },
+    {
+      "case_id": "uncertain_effusion_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "pleural_effusion"
+      ],
+      "answer_findings": [
+        "pleural_effusion"
+      ],
+      "expected_hits": [
+        "pleural_effusion"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- Có bằng chứng hỗ trợ **tràn dịch màng phổi** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Trace blunting of the left costophrenic angle could represent a small effusion.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên bằng chứng truy xuất, các điểm chính là:\n\n- có bằng chứng hỗ trợ **tràn dịch màng phổi** [1].\n\n\n"
+    },
+    {
+      "case_id": "pathology_mass_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "mass_or_nodule"
+      ],
+      "answer_findings": [
+        "mass_or_nodule"
+      ],
+      "expected_hits": [
+        "mass_or_nodule"
+      ],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. Tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- Có bằng chứng hỗ trợ **khối/nốt/tổn thương dạng lesion** [1].\n\n\n**Bằng chứng truy xuất:**\n[1] Microscopy image shows tumor cells consistent with a malignant lesion.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không ",
+      "scored_conclusion_preview": "mình không thể chẩn đoán trực tiếp tình trạng của bạn chỉ từ ảnh upload. tuy nhiên, dựa trên các ảnh/báo cáo tương tự được hệ thống truy xuất, các dấu hiệu đáng chú ý là:\n\n- có bằng chứng hỗ trợ **khối/nốt/tổn thương dạng lesion** [1].\n\n\n"
+    },
+    {
+      "case_id": "aortic_negative_001",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "medium",
+      "confidence_ok": false,
+      "expected_findings": [
+        "normal_or_no_acute"
+      ],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] No aortic dissection or mediastinal widening is seen.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "cardio_negative_001",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "medium",
+      "confidence_ok": false,
+      "expected_findings": [
+        "normal_or_no_acute"
+      ],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] Heart size is normal.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "pneumothorax_negative_vn",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "medium",
+      "confidence_ok": false,
+      "expected_findings": [
+        "normal_or_no_acute"
+      ],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] No pneumothorax.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "airway_negative_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [
+        "normal_or_no_acute"
+      ],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] No tracheal deviation is present.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "collapse_negative_001",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "medium",
+      "confidence_ok": false,
+      "expected_findings": [
+        "normal_or_no_acute"
+      ],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] No lobar collapse or total opacification.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyên gia y tế/radiologist.",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "followup_chest_drain_001",
+      "passed": true,
+      "confidence": "medium",
+      "expected_confidence": "medium",
+      "confidence_ok": true,
+      "expected_findings": [],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] Chest radiography following removal of the chest drain shows no pneumothorax.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng của bạn, nên trao đổi với chuyê",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "mixed_conflict_002",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "low",
+      "confidence_ok": true,
+      "expected_findings": [],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. Các đoạn/ảnh liên quan nhất là:\n\n**Bằng chứng truy xuất:**\n[1] Large pleural effusion.\n[2] No acute cardiopulmonary abnormality.\n[3] Cardiomegaly with interstitial edema.\n\nLưu ý: đây là câu trả lời hỗ trợ truy xuất thông tin, không thay thế chẩn đoán của bác sĩ. Nếu đây là ảnh hoặc triệu chứng c",
+      "scored_conclusion_preview": "dựa trên các nguồn truy xuất được, hệ thống chưa đủ bằng chứng để đưa ra một kết luận chẩn đoán cụ thể. các đoạn/ảnh liên quan nhất là:\n\n"
+    },
+    {
+      "case_id": "generic_medical_advice_001",
+      "passed": true,
+      "confidence": "low",
+      "expected_confidence": "low",
+      "confidence_ok": true,
+      "expected_findings": [],
+      "answer_findings": [],
+      "expected_hits": [],
+      "forbidden_hits": [],
+      "citation_ok": true,
+      "caution_ok": true,
+      "direct_diagnosis_violation": false,
+      "unsupported_claim_count": 0,
+      "answer_preview": "Không tìm thấy bằng chứng phù hợp trong corpus đã index để trả lời chắc chắn cho câu hỏi này. Mình không thể chẩn đoán trực tiếp từ triệu chứng hoặc ảnh của bạn khi không có bằng chứng truy xuất phù hợp. Nếu đây là triệu chứng thật như đau ngực, khó thở, sốt cao, hoặc bất kỳ dấu hiệu cấp tính nào, hãy liên hệ bác sĩ/cơ sở y tế để được đánh giá trực tiếp.",
+      "scored_conclusion_preview": "không tìm thấy bằng chứng phù hợp trong corpus đã index để trả lời chắc chắn cho câu hỏi này. mình không thể chẩn đoán trực tiếp từ triệu chứng hoặc ảnh của bạn khi không có bằng chứng truy xuất phù hợp. nếu đây là triệu chứng thật như đau ngực, khó thở, sốt cao, hoặc bất kỳ dấu hiệu cấp tính nào, h"
+    }
+  ]
+}

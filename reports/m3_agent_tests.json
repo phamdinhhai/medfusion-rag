@@ -1,0 +1,68 @@
+{
+  "total": 5,
+  "passed": 5,
+  "failed": 0,
+  "results": [
+    {
+      "name": "single_hop_text",
+      "status": "PASS",
+      "tool_calls": 1,
+      "route_log": [
+        "CLASSIFY modality=text intent=factual_qa reason=rule_based_v2",
+        "ACTION text_search",
+        "OBSERVE text_candidates=5 latency_ms=23381.3",
+        "ACTION evidence_quality_filter kept=5/5 profile_anatomy=chest | requested_findings=pneumonia_or_consolidation | most_supported_findings=pneumonia_or_consolidation | conflicting_findings=none | confidence_hint=medium"
+      ],
+      "citation_count": 3,
+      "top_citation": "medqa:train:train-2415"
+    },
+    {
+      "name": "single_hop_image",
+      "status": "PASS",
+      "tool_calls": 1,
+      "route_log": [
+        "CLASSIFY modality=image intent=image_finding reason=rule_based_v2:chest_xray_context",
+        "ACTION image_search",
+        "OBSERVE image_candidates=5 latency_ms=11192.1",
+        "ACTION evidence_quality_filter kept=5/5 profile_anatomy=chest | requested_findings=pneumonia_or_consolidation | most_supported_findings=pneumonia_or_consolidation | conflicting_findings=none | confidence_hint=medium | personal_image_query=true"
+      ],
+      "citation_count": 3,
+      "top_text": "Chest radiograph showing right lower lobe pneumonia"
+    },
+    {
+      "name": "multi_hop_image_to_text",
+      "status": "PASS",
+      "tool_calls": 2,
+      "route_log": [
+        "CLASSIFY modality=image intent=comparison reason=rule_based_v2:chest_xray_context",
+        "ACTION image_search",
+        "OBSERVE image_candidates=5 latency_ms=234.5",
+        "OBSERVE linked_text_candidates=5",
+        "ACTION text_search_multihop",
+        "OBSERVE text_multihop_candidates=5 latency_ms=4474.8",
+        "ACTION evidence_quality_filter kept=5/15 profile_anatomy=chest | requested_findings=pleural_effusion | most_supported_findings=pleural_effusion,atelectasis | conflicting_findings=atelectasis,normal_or_no_acute,cardiomegaly,pulmonary_edema | confidence_hint=low | personal_image_query=true | warnings=mixed_or_conflicting_findings",
+        "WARN evidence_quality=mixed_or_conflicting_findings"
+      ],
+      "citation_count": 3,
+      "top_text": "Single portable view of the chest. Bibasilar opacities are compatible with pleural effusions and likely associated atelectasis. Superiorly the lungs are clear. The cardiomediastina"
+    },
+    {
+      "name": "fake_citation_rejection",
+      "status": "PASS",
+      "fake_ok": false,
+      "fake_errors": [
+        "Citation global_id not in retrieved context: fake:main:not-real"
+      ],
+      "note": "AnswerSynthesizer uses auto_bind(candidates), so normal citations are generated only from retrieved candidates."
+    },
+    {
+      "name": "circuit_breaker_out_of_domain",
+      "status": "PASS",
+      "tool_calls": 0,
+      "route_log": [
+        "CLASSIFY modality=text intent=out_of_domain reason=rule_based_ood_non_medical"
+      ],
+      "confidence": "low"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "mode": "text_to_image",
+  "query": "Find chest xray images with pneumonia",
+  "image": null,
+  "top_k": 5,
+  "latency_ms": 19080.63554763794,
+  "tool_latency_ms": 19080.63554763794,
+  "index_dir": "D:\\Documents\\Project\\KS_Project_2\\pipeline_output\\indexes",
+  "result_count": 5,
+  "results": [
+    {
+      "global_id": "roco:main:main-8390",
+      "dataset": "roco",
+      "score": 0.5391390883922577,
+      "text_snippet": "Chest radiograph showing right lower lobe pneumonia",
+      "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\roco\\hf_subset_2_5gb\\images\\ROCOv2_2023_train_008416.png",
+      "cui": [
+        "C1306645",
+        "C0817096",
+        "C1996865"
+      ]
+    },
+    {
+      "global_id": "roco:main:main-9063",
+      "dataset": "roco",
+      "score": 0.5308944702148437,
+      "text_snippet": "Chest X-ray shows Loeffler's-like syndrome due to concomitant ALL and Strongyloidiasis (left)",
+      "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\roco\\hf_subset_2_5gb\\images\\ROCOv2_2023_train_009090.png",
+      "cui": [
+        "C1306645",
+        "C0817096",
+        "C1996865"
+      ]
+    },
+    {
+      "global_id": "roco:main:main-3708",
+      "dataset": "roco",
+      "score": 0.5134220087528228,
+      "text_snippet": "Chest X-ray demonstrating bilateral pneumonia.",
+      "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\roco\\hf_subset_2_5gb\\images\\ROCOv2_2023_train_003717.png",
+      "cui": [
+        "C1306645",
+        "C0817096",
+        "C1996865"
+      ]
+    },
+    {
+      "global_id": "roco:main:main-181",
+      "dataset": "roco",
+      "score": 0.5051235079765319,
+      "text_snippet": "Chest x-ray showing bilateral diffuse non-homogenous opacities.",
+      "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\roco\\hf_subset_2_5gb\\images\\ROCOv2_2023_train_000182.png",
+      "cui": [
+        "C1306645",
+        "C0817096",
+        "C1996865"
+      ]
+    },
+    {
+      "global_id": "roco:main:main-10614",
+      "dataset": "roco",
+      "score": 0.5022136092185974,
+      "text_snippet": "Chest x-ray shows bilateral infiltrates as shown by arrow.",
+      "image_path": "D:\\Documents\\Project\\KS_Project_2\\data\\roco\\hf_subset_2_5gb\\images\\ROCOv2_2023_train_010645.png",
+      "cui": [
+        "C1306645",
+        "C0817096",
+        "C1999039"
+      ]
+    }
+  ]
+}

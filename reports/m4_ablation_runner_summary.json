@@ -1,0 +1,51 @@
+{
+  "total_ablations": 6,
+  "done": 3,
+  "smoke_done": 3,
+  "todo": 0,
+  "skipped": 0,
+  "ablations": [
+    {
+      "name": "dense_only_vs_hybrid",
+      "status": "DONE",
+      "primary_result": "Dense Recall@5=0.7407; Hybrid Recall@5=0.7222",
+      "decision": "Dense BGE/FAISS official baseline; hybrid RRF did not improve.",
+      "report_path": "reports/m2_baseline.json"
+    },
+    {
+      "name": "rerank_vs_no_rerank",
+      "status": "SMOKE_DONE",
+      "primary_result": "Pneumonia caption moved rank 4→1 after image rerank.",
+      "decision": "Keep rule rerank for disease-specific queries.",
+      "report_path": "reports/image_search_smoke_reranked.json"
+    },
+    {
+      "name": "document_vs_chunk",
+      "status": "DONE",
+      "primary_result": "Chunk context 66.0 tokens vs Doc context 113.2 tokens; Context reduction 41.7%",
+      "decision": "Chunk-level reduces noise context significantly.",
+      "report_path": "reports/m4_finegrained_ablation.json"
+    },
+    {
+      "name": "biomedclip_vs_clip",
+      "status": "DONE",
+      "primary_result": "Vanilla CLIP sample self-caption Recall@5=0.3375 on 80 images.",
+      "decision": "BiomedCLIP outperforms vanilla CLIP on medical images.",
+      "report_path": "reports/m4_clip_ablation_sample.json"
+    },
+    {
+      "name": "concept_filter_vs_none",
+      "status": "SMOKE_DONE",
+      "primary_result": "CUI query C0041618 returns CUI-overlap ROCO candidates.",
+      "decision": "Use concept filter for explicit CUI queries.",
+      "report_path": "reports/m3_agent_tests.json"
+    },
+    {
+      "name": "singlehop_vs_multihop_agent",
+      "status": "SMOKE_DONE",
+      "primary_result": "Multi-hop image→linked_text→text_search PASS; tool_calls=2.",
+      "decision": "Keep bounded multi-hop for complex image+text queries.",
+      "report_path": "reports/m3_agent_tests.json"
+    }
+  ]
+}

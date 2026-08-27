@@ -1,0 +1,40 @@
+{
+  "pipeline": "M2_bm25_baseline_eval",
+  "elapsed_seconds": 292.8,
+  "method": "bm25_only",
+  "total_eval_cases": 162,
+  "results": {
+    "overall": {
+      "recall_at_5": 0.7284,
+      "precision_at_5": 0.1457,
+      "mrr": 0.6849,
+      "count": 162
+    },
+    "per_dataset": {
+      "medqa": {
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "count": 50
+      },
+      "bioasq": {
+        "recall_at_5": 0.12,
+        "precision_at_5": 0.024,
+        "mrr": 0.0373,
+        "count": 50
+      },
+      "vqa_rad": {
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 0.9347,
+        "count": 37
+      },
+      "mimic_cxr": {
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 0.98,
+        "count": 25
+      }
+    }
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "pipeline": "text_retrieval_complementarity",
+  "top_k": 5,
+  "case_count": 162,
+  "counts": {
+    "both_hit": 114,
+    "dense_only_hit": 6,
+    "bm25_only_hit": 4,
+    "both_miss": 38
+  },
+  "rates": {
+    "both_hit": 0.7037,
+    "dense_only_hit": 0.037,
+    "bm25_only_hit": 0.0247,
+    "both_miss": 0.2346
+  },
+  "interpretation": {
+    "dense_only_hit": "Cases where semantic dense retrieval found the gold chunk while BM25 missed. These justify keeping BGE/FAISS for paraphrase and semantic matching.",
+    "bm25_only_hit": "Cases where lexical BM25 found the gold chunk while dense missed. These justify keeping BM25 as a terminology/exact-match fallback.",
+    "both_hit": "Cases where both methods agree; this increases confidence in retrieved evidence.",
+    "both_miss": "Cases requiring better query expansion, reranking, or corpus coverage."
+  },
+  "defense_answer": "BM25 is competitive on this benchmark, but dense and sparse retrievers are complementary. The system keeps BGE/FAISS for semantic matching and scalability, while BM25 remains a strong fallback for exact medical terminology.",
+  "examples": {
+    "both_hit": [
+      {
+        "case_index": 0,
+        "dataset": "medqa",
+        "query": "A junior orthopaedic surgery resident is completing a carpal tunnel repair with the department chairman as the attending physician. During the case, the resident inadvertently cuts a flexor tendon. The tendon is repaired without complication. The attending tells the resident that the patient will do fine, and there is no need to report this minor complication that will not harm the patient, as he does not want to make the patient worry unnecessarily. He tells the resident to leave this complication out of the operative report. Which of the following is the correct next action for the resident ",
+        "gold_text_id_raw": "medqa-text-medqa-test-0",
+        "gold_text_id": "medqa:test:test-0",
+        "dense_top5": [
+          "medqa:test:test-0",
+          "medqa:train:train-1782",
+          "medqa:train:train-7466",
+          "medqa:train:train-2687",
+          "medqa:train:train-5036"
+        ],
+        "bm25_top5": [
+          "medqa:test:test-0",
+          "medqa:train:train-548",
+          "medqa:train:train-6860",
+          "medqa:train:train-9611",
+          "medqa:validation:validation-1053"
+        ]
+      },
+      {
+        "case_index": 1,
+        "dataset": "medqa",
+        "query": "A 62-year-old man presents to the physician because of incomplete healing of a chest wound. He recently had a triple coronary artery bypass graft 3 weeks ago. His past medical history is significant for type 2 diabetes mellitus and hypertension for the past 25 years. Clinical examination shows the presence of wound dehiscence in the lower 3rd of the sternal region. The wound surface shows the presence of dead necrotic tissue with pus. Computed tomography (CT) of the thorax shows a small fluid collection with fat stranding in the perisurgical soft tissues. What is the most appropriate next step",
+        "gold_text_id_raw": "medqa-text-medqa-test-254",
+        "gold_text_id": "medqa:test:test-254",
+        "dense_top5": [
+          "medqa:test:test-254",
+          "medqa:train:train-1568",
+          "medqa:train:train-9510",
+          "medqa:train:train-3114",
+          "medqa:validation:validation-712"
+        ],
+        "bm25_top5": [
+          "medqa:test:test-254",
+          "medqa:train:train-2413",
+          "medqa:test:test-209",
+          "medqa:train:train-4782",
+          "medqa:train:train-3641"
+        ]
+      },
+      {
+        "case_index": 2,
+        "dataset": "medqa",
+        "query": "A 21-year-old old college student is brought to the emergency department by his roommates because he has been \"acting strangely.\" Over the last 7 months, he has claimed to hear voices telling him that he must prepare for the end of the world. He used to be a straight A student but started failing exams recently due to his erratic behavior. Furthermore, there are periods of time where he does not sleep for several days and redecorates the entire apartment. During those times he spends huge amounts of money on online shopping. These periods usually last for about 2 weeks and happen every other m",
+        "gold_text_id_raw": "medqa-text-medqa-test-508",
+        "gold_text_id": "medqa:test:test-508",
+        "dense_top5": [
+          "medqa:test:test-508",
+          "medqa:train:train-8326",
+          "medqa:train:train-1322",
+          "medqa:train:train-4769",
+          "medqa:test:test-1166"
+        ],
+        "bm25_top5": [
+          "medqa:test:test-508",
+          "medqa:train:train-6176",
+          "medqa:train:train-1039",
+          "medqa:train:train-6882",
+          "medqa:train:train-8326"
+        ]
+      },
+      {
+        "case_index": 3,
+        "dataset": "medqa",
+        "query": "A 57-year-old man presents to his primary care physician for follow-up of his diabetes. He was diagnosed with type 2 diabetes 3 months ago and has been started on metformin and lifestyle modifications. The patient does not have any current complaints except for occasional numbness in both hands and feet. His HbA1C is 8.5% and serum glucose is 240 mg/dL. Which of the following is the best next step in this patient’s condition?",
+        "gold_text_id_raw": "medqa-text-medqa-test-762",
+        "gold_text_id": "medqa:test:test-762",
+        "dense_top5": [
+          "medqa:test:test-762",
+          "medqa:train:train-1387",
+          "medqa:train:train-5636",
+          "medqa:train:train-2198",
+          "medqa:test:test-1191"
+        ],
+        "bm25_top5": [
+          "medqa:test:test-762",
+          "medqa:train:train-5636",
+          "medqa:train:train-1387",
+          "medqa:train:train-3115",
+          "medqa:train:train-9863"
+        ]
+      },
+      {
+        "case_index": 4,
+        "dataset": "medqa",
+        "query": "An 18-year-old male is brought in by fire rescue. The patient was an unrestrained passenger in a motor vehicle crash and was ejected from the vehicle after collision. Upon arrival to the trauma bay, the patient has a Glasgow coma scale (GCS) of 6. He is rapidly intubated, and vitals are a temperature of 99.5°F (37.5°C), pulse of 130 bpm, and blood pressure of 83/64 mmHg. He is noted to have multiple ecchymoses over his body, as well as petechiae and purpura. He has a laceration over his clavicle that continues to bleed despite a pressure bandage. Radiographs of his lower extremity show multipl",
+        "gold_text_id_raw": "medqa-text-medqa-test-1016",
+        "gold_text_id": "medqa:test:test-1016",
+        "dense_top5": [
+          "medqa:test:test-1016",
+          "medqa:train:train-9229",
+          "medqa:test:test-887",
+          "medqa:test:test-1216",
+          "medqa:train:train-1920"
+        ],
+        "bm25_top5": [
+          "medqa:test:test-1016",
+          "medqa:train:train-801",
+          "medqa:train:train-4127",
+          "medqa:train:train-2520",
+          "medqa:train:train-4625"
+        ]
+      }
+    ],
+    "dense_only_hit": [
+      {
+        "case_index": 50,
+        "dataset": "bioasq",
+        "query": "What is the inheritance pattern of Li–Fraumeni syndrome?",
+        "gold_text_id_raw": "bioasq-text-bioasq-train-0",
+        "gold_text_id": "bioasq:train:train-0",
+        "dense_top5": [
+          "bioasq:validation:validation-2079",
+          "bioasq:train:train-1",
+          "bioasq:validation:validation-2078",
+          "bioasq:train:train-0",
+          "bioasq:train:train-2159"
+        ],
+        "bm25_top5": [
+          "bioasq:train:train-2303",
+          "bioasq:validation:validation-1590",
+          "medqa:train:train-8290",
+          "medqa:test:test-1099",
+          "medqa:train:train-8703"
+        ]
+      },
+      {
+        "case_index": 51,
+        "dataset": "bioasq",
+        "query": "Rindopepimut is an analog of which growth factor?",
+        "gold_text_id_raw": "bioasq-text-bioasq-train-164",
+        "gold_text_id": "bioasq:train:train-164",
+        "dense_top5": [
+          "bioasq:train:train-173",
+          "bioasq:train:train-170",
+          "bioasq:train:train-167",
+          "bioasq:train:train-164",
+          "bioasq:train:train-160"
+        ],
+        "bm25_top5": [
+          "medqa:train:train-787",
+          "medqa:train:train-3082",
+          "bioasq:train:train-162",
+          "bioasq:train:train-163",
+          "bioasq:train:train-165"
+        ]
+      },
+      {
+        "case_index": 52,
+        "dataset": "bioasq",
+        "query": "Which enzyme is targeted by Evolocumab?",
+        "gold_text_id_raw": "bioasq-text-bioasq-train-328",
+        "gold_text_id": "bioasq:train:train-328",
+        "dense_top5": [
+          "bioasq:validation:validation-121",
+          "bioasq:train:train-328",
+          "bioasq:train:train-327",
+          "bioasq:train:train-317",
+          "bioasq:train:train-316"
+        ],
+        "bm25_top5": [
+          "bioasq:validation:validation-617",
+          "bioasq:validation:validation-618",
+          "bioasq:validation:validation-627",
+          "bioasq:validation:validation-628",
+          "medqa:train:train-3953"
+        ]
+      },
+      {
+        "case_index": 58,
+        "dataset": "bioasq",
+        "query": "Which clotting factor is inhibited by betrixaban?",
+        "gold_text_id_raw": "bioasq-text-bioasq-train-1312",
+        "gold_text_id": "bioasq:train:train-1312",
+        "dense_top5": [
+          "bioasq:train:train-1313",
+          "bioasq:train:train-1312",
+          "bioasq:train:train-1311",
+          "bioasq:train:train-1310",
+          "bioasq:train:train-1309"
+        ],
+        "bm25_top5": [
+          "medqa:train:train-2141",
+          "bioasq:train:train-2356",
+          "bioasq:train:train-2357",
+          "bioasq:validation:validation-471",
+          "bioasq:validation:validation-472"
+        ]
+      },
+      {
+        "case_index": 66,
+        "dataset": "bioasq",
+        "query": "What is the gene mutated in the Gaucher disease?",
+        "gold_text_id_raw": "bioasq-text-bioasq-train-2624",
+        "gold_text_id": "bioasq:train:train-2624",
+        "dense_top5": [
+          "bioasq:validation:validation-1360",
+          "bioasq:train:train-2629",
+          "bioasq:validation:validation-1355",
+          "bioasq:train:train-2624",
+          "bioasq:train:train-2631"
+        ],
+        "bm25_top5": [
+          "bioasq:train:train-2633",
+          "bioasq:validation:validation-1364",
+          "bioasq:train:train-2618",
+          "bioasq:validation:validation-1349",
+          "bioasq:train:train-2631"
+        ]
+      }
+    ],
+    "bm25_only_hit": [
+      {
+        "case_index": 64,
+        "dataset": "bioasq",
+        "query": "Which hormone abnormalities are common in Williams syndrome ?",
+        "gold_text_id_raw": "bioasq-text-bioasq-train-2296",
+        "gold_text_id": "bioasq:train:train-2296",
+        "dense_top5": [
+          "bioasq:validation:validation-1123",
+          "bioasq:validation:validation-1122",
+          "bioasq:train:train-2282",
+          "bioasq:train:train-2281",
+          "bioasq:train:train-2280"
+        ],
+        "bm25_top5": [
+          "bioasq:train:train-2278",
+          "bioasq:train:train-2279",
+          "bioasq:train:train-2296",
+          "bioasq:train:train-2297",
+          "bioasq:train:train-2298"
+        ]
+      },
+      {
+        "case_index": 69,
+        "dataset": "bioasq",
+        "query": "Which is the process that Conserved noncoding elements mostly regulate?",
+        "gold_text_id_raw": "bioasq-text-bioasq-train-3116",
+        "gold_text_id": "bioasq:train:train-3116",
+        "dense_top5": [
+          "bioasq:validation:validation-4697",
+          "bioasq:validation:validation-4696",
+          "bioasq:train:train-3109",
+          "bioasq:train:train-3108",
+          "bioasq:train:train-3115"
+        ],
+        "bm25_top5": [
+          "bioasq:train:train-3108",
+          "bioasq:train:train-3109",
+          "bioasq:validation:validation-4696",
+          "bioasq:validation:validation-4697",
+          "bioasq:train:train-3116"
+        ]
+      },
+      {
+        "case_index": 92,
+        "dataset": "bioasq",
+        "query": "Which tumor suppressor is referred to as \"the guardian of the genome\"?",
+        "gold_text_id_raw": "bioasq-text-bioasq-validation-3622",
+        "gold_text_id": "bioasq:validation:validation-3622",
+        "dense_top5": [
+          "bioasq:train:train-1773",
+          "bioasq:train:train-1753",
+          "bioasq:train:train-1747",
+          "bioasq:train:train-1741",
+          "bioasq:train:train-1735"
+        ],
+        "bm25_top5": [
+          "bioasq:train:train-1736",
+          "bioasq:train:train-1756",
+          "bioasq:validation:validation-3622",
+          "bioasq:validation:validation-3642",
+          "bioasq:train:train-1735"
+        ]
+      },
+      {
+        "case_index": 141,
+        "dataset": "mimic_cxr",
+        "query": "AP single view of the chest is obtained with patient in sitting semi-upright position. Analysis is performed in direct comparison with the next preceding similar study of . Cardiac enlargement and right-sided Port-A-Cath",
+        "gold_text_id_raw": "mimic_cxr-text-mimic_cxr-train-4896",
+        "gold_text_id": "mimic_cxr:main:main-4896",
+        "dense_top5": [
+          "mimic_cxr:main:main-19527",
+          "mimic_cxr:main:main-7440",
+          "mimic_cxr:main:main-29443",
+          "mimic_cxr:main:main-5417",
+          "mimic_cxr:main:main-10260"
+        ],
+        "bm25_top5": [
+          "mimic_cxr:main:main-29443",
+          "mimic_cxr:main:main-4896",
+          "mimic_cxr:main:main-10260",
+          "mimic_cxr:main:main-28154",
+          "mimic_cxr:main:main-21839"
+        ]
+      }
+    ],
+    "both_miss": [
+      {
+        "case_index": 53,
+        "dataset": "bioasq",
+        "query": "Which calcium/calmodulin dependent protein phosphatase is involved in the activation of the family of NFAT transcription factors (Nuclear Factors of Activated T cells)?",
+        "gold_text_id_raw": "bioasq-text-bioasq-train-492",
+        "gold_text_id": "bioasq:train:train-492",
+        "dense_top5": [
+          "bioasq:validation:validation-4462",
+          "bioasq:validation:validation-4454",
+          "bioasq:train:train-498",
+          "bioasq:train:train-490",
+          "bioasq:validation:validation-4445"
+        ],
+        "bm25_top5": [
+          "bioasq:train:train-482",
+          "bioasq:validation:validation-4446",
+          "bioasq:train:train-485",
+          "bioasq:validation:validation-4449",
+          "bioasq:train:train-477"
+        ]
+      },
+      {
+        "case_index": 54,
+        "dataset": "bioasq",
+        "query": "The small molecule SEA0400 is an inhibitor of which ion antiporter/exchanger?",
+        "gold_text_id_raw": "bioasq-text-bioasq-train-656",
+        "gold_text_id": "bioasq:train:train-656",
+        "dense_top5": [
+          "bioasq:validation:validation-2656",
+          "bioasq:train:train-677",
+          "bioasq:train:train-676",
+          "bioasq:train:train-675",
+          "bioasq:train:train-674"
+        ],
+        "bm25_top5": [
+          "bioasq:validation:validation-654",
+          "bioasq:validation:validation-660",
+          "medqa:train:train-216",
+          "medqa:train:train-8343",
+          "medqa:train:train-4021"
+        ]
+      },
+      {
+        "case_index": 55,
+        "dataset": "bioasq",
+        "query": "Which molecule is targeted by the drug Gevokizumab?",
+        "gold_text_id_raw": "bioasq-text-bioasq-train-820",
+        "gold_text_id": "bioasq:train:train-820",
+        "dense_top5": [
+          "bioasq:train:train-816",
+          "bioasq:train:train-815",
+          "bioasq:train:train-814",
+          "bioasq:train:train-813",
+          "bioasq:train:train-812"
+        ],
+        "bm25_top5": [
+          "medqa:validation:validation-74",
+          "medqa:train:train-3953",
+          "medqa:train:train-3122",
+          "medqa:validation:validation-184",
+          "medqa:train:train-216"
+        ]
+      },
+      {
+        "case_index": 56,
+        "dataset": "bioasq",
+        "query": "Which disease is included as an additional feature in the Goldberg-Shprintzen syndrome?",
+        "gold_text_id_raw": "bioasq-text-bioasq-train-984",
+        "gold_text_id": "bioasq:train:train-984",
+        "dense_top5": [
+          "bioasq:train:train-987",
+          "bioasq:train:train-986",
+          "bioasq:train:train-988",
+          "bioasq:train:train-989",
+          "bioasq:train:train-990"
+        ],
+        "bm25_top5": [
+          "bioasq:validation:validation-3436",
+          "medqa:train:train-5227",
+          "bioasq:validation:validation-2179",
+          "bioasq:validation:validation-2181",
+          "mimic_cxr:main:main-11508"
+        ]
+      },
+      {
+        "case_index": 57,
+        "dataset": "bioasq",
+        "query": "ROSIER scale is used for which disorder?",
+        "gold_text_id_raw": "bioasq-text-bioasq-train-1148",
+        "gold_text_id": "bioasq:train:train-1148",
+        "dense_top5": [
+          "bioasq:train:train-1104",
+          "bioasq:train:train-1088",
+          "bioasq:train:train-1087",
+          "bioasq:train:train-1086",
+          "bioasq:train:train-1085"
+        ],
+        "bm25_top5": [
+          "bioasq:train:train-1106",
+          "bioasq:train:train-1107",
+          "bioasq:train:train-1118",
+          "bioasq:train:train-1119",
+          "bioasq:train:train-1130"
+        ]
+      }
+    ]
+  },
+  "elapsed_seconds": 343.6
+}
